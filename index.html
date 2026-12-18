@@ -202,17 +202,40 @@
       align-items: center;
       gap: 10px;
     }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: var(--shadow-card);
+    }
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
     .btn-primary {
       background: var(--violet);
       color: #fff;
       border: none;
-      padding: 11px 20px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12.5px;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(94, 77, 245, 0.3);
       transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
     .btn-primary:hover { transform: translateY(-1px); background: #4f3ee6; }
 
@@ -535,6 +558,7 @@
       justify-content: flex-end;
     }
 
+    /* 4 cards de leitura (Base, Campo, Último Caminhão, Atingimento Geral) */
     .detail-cards {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -556,21 +580,7 @@
     .d-card-val { font-size: 22px; font-weight: 800; color: #fff; margin: 6px 0 4px; }
     .d-card-sub { font-size: 11px; color: #e2deff; }
     .d-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; margin-top: 8px; }
-    .d-bar > span { display: block; height: 100%; border-radius: 999px; background: #fff; }
-
-    .d-card-add {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1.5px dashed rgba(255, 255, 255, 0.45);
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      gap: 6px;
-      color: #fff;
-      font-weight: 600;
-      font-size: 12.5px;
-    }
-    .d-card-add:hover { background: rgba(255, 255, 255, 0.16); }
+    .d-bar > span { display: block; height: 100%; border-radius: 999px; background: #fff; transition: width 0.35s ease; }
 
     .detail-footer {
       display: flex;
@@ -613,44 +623,6 @@
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(21, 20, 39, 0.16);
     }
-
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 14, 30, 0.55);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff;
-      color: var(--ink);
-      border-radius: 22px;
-      width: 100%;
-      max-width: 460px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-    }
-    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-    .modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
-    .form-grid { display: grid; gap: 11px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .modal label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
-    .modal input, .modal select {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 13px;
-      outline: none;
-    }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
     @media (max-width: 1120px) {
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -695,9 +667,8 @@
       </div>
 
       <div class="top-actions">
-        <button class="icon-btn" title="Exportar resumo" onclick="window.print()">🖨</button>
-        <button class="icon-btn" title="Atualizar dados" id="refreshBtn">↻</button>
-        <button class="icon-btn" title="Alertas de metas">🔔</button>
+        <button class="icon-btn" title="Imprimir resumo" onclick="window.print()">🖨</button>
+        <button class="icon-btn" title="Sincronizar com a planilha" id="refreshBtn">↻</button>
         <div class="avatar-top" title="Rodrigo Lopes • Analista">RL</div>
       </div>
     </header>
@@ -708,16 +679,20 @@
         <button class="back-btn" title="Voltar ao Portal ELLCA">←</button>
         <div>
           <h1 class="page-title">Inspeção de Base e Campo</h1>
-          <p class="page-desc">Acompanhamento de metas mensais de inspeções em caminhões por supervisor (PA — ciclo ilustrativo).</p>
+          <p class="page-desc">Painel automático de metas mensais de inspeções em caminhões por supervisor (alimentado pela planilha).</p>
         </div>
       </div>
       <div class="page-header-right">
+        <div class="sync-pill" id="syncStatus">
+          <span class="sync-dot"></span>
+          <span>Dados da planilha • Somente leitura</span>
+        </div>
         <button class="icon-btn" title="Limpar filtros" id="clearFiltersBtn">↺</button>
-        <button class="btn-primary" id="openModalBtn">+ Registrar inspeção</button>
+        <button class="btn-primary" id="syncBtn">↻ Atualizar dados</button>
       </div>
     </section>
 
-    <!-- 4 KPI CARDS (FIEL AO FINNOVA) -->
+    <!-- 4 KPI CARDS -->
     <section class="kpi-grid">
       <!-- Card 1 -->
       <article class="kpi-card">
@@ -772,7 +747,7 @@
             <span class="kpi-icon green">✓</span>
           </div>
           <div class="kpi-value" id="kpiRealizadas">108 <span>feitas</span></div>
-          <div class="kpi-delta up">Meta do mês em andamento</div>
+          <div class="kpi-delta up">Atualizado automaticamente via planilha</div>
         </div>
         <div class="status-stack">
           <div class="mini-tile">
@@ -796,7 +771,7 @@
 
     <!-- FILTROS -->
     <section class="filter-bar">
-      <div class="filter-label">Filtros ativos <span class="filter-count" id="activeFilterCount">2</span></div>
+      <div class="filter-label">Filtros ativos <span class="filter-count" id="activeFilterCount">1</span></div>
       <select class="filter-select" id="filterSupervisor">
         <option value="ALL">Todos os supervisores</option>
       </select>
@@ -864,7 +839,7 @@
             </div>
           </div>
 
-          <!-- 4 CARDS INTERNOS (BASE / CAMPO / PLACAS / + ADICIONAR) -->
+          <!-- 4 CARDS INTERNOS (100% LEITURA DA PLANILHA) -->
           <div class="detail-cards">
             <div class="d-card">
               <div class="d-card-head"><span>Meta de Base</span><span>↗</span></div>
@@ -883,16 +858,20 @@
               </div>
             </div>
             <div class="d-card">
-              <div class="d-card-head"><span>Últimos Caminhões</span><span>🚛</span></div>
+              <div class="d-card-head"><span>Atingimento Geral</span><span>%</span></div>
+              <div>
+                <div class="d-card-val" id="detGeralPct">75%</div>
+                <div class="d-card-sub" id="detGeralSub">Base + Campo consolidados</div>
+                <div class="d-bar"><span id="detGeralBar" style="width:75%"></span></div>
+              </div>
+            </div>
+            <div class="d-card">
+              <div class="d-card-head"><span>Último Caminhão</span><span>🚛</span></div>
               <div>
                 <div class="d-card-val" style="font-size:17px" id="detPlaca">QVP-4A21</div>
                 <div class="d-card-sub" id="detPlacaSub">Cesto Duplo • Base PA</div>
               </div>
             </div>
-            <button class="d-card d-card-add" id="quickAddBtn">
-              <span style="font-size:24px;line-height:1">+</span>
-              <span>Registrar inspeção<br />para este supervisor</span>
-            </button>
           </div>
 
           <div class="detail-footer">
@@ -904,7 +883,7 @@
             <div class="footer-actions">
               <button class="btn-ghost-light" title="Copiar resumo do supervisor" id="copyBtn">📋</button>
               <button class="btn-ghost-light" title="Imprimir" onclick="window.print()">🖨</button>
-              <button class="btn-white" id="openQuickBtn">Lançar agora</button>
+              <button class="btn-white" id="copyBtnText">Copiar resumo</button>
             </div>
           </div>
         </div>
@@ -912,44 +891,11 @@
     </section>
   </div>
 
-  <!-- MODAL PARA REGISTRAR INSPEÇÃO -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <h3>Registrar Inspeção de Caminhão</h3>
-      <p>Adicione uma nova inspeção de Base ou de Campo e as metas serão recalculadas na hora.</p>
-      <div class="form-grid">
-        <div>
-          <label for="mSupervisor">Supervisor</label>
-          <select id="mSupervisor"></select>
-        </div>
-        <div class="form-row">
-          <div>
-            <label for="mTipo">Tipo de Inspeção</label>
-            <select id="mTipo">
-              <option value="base">Base (Garagem)</option>
-              <option value="campo">Campo (Operação)</option>
-            </select>
-          </div>
-          <div>
-            <label for="mPlaca">Placa do Caminhão</label>
-            <input type="text" id="mPlaca" placeholder="Ex.: QVP-4A21" maxlength="8" />
-          </div>
-        </div>
-        <div>
-          <label for="mEquip">Equipamento / Modelo</label>
-          <input type="text" id="mEquip" placeholder="Ex.: Cesto Duplo, Guindauto" />
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button class="icon-btn" style="width:auto;padding:0 16px;border-radius:999px" id="closeModalBtn">Cancelar</button>
-        <button class="btn-primary" id="saveInspBtn">Salvar inspeção</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Dados ilustrativos (pronto para conectar ao Google Sheets / Apps Script depois)
-    const supervisors = [
+    // Dados ilustrativos — substitua pela chamada fetch() do Google Apps Script / Sheets quando conectar
+    const SHEET_API_URL = ""; // Ex.: "https://script.google.com/macros/s/SEU_ID/exec"
+
+    let supervisors = [
       { id: "SUP-01", nome: "Marcos Oliveira", cargo: "Supervisor • Linha Viva", base: "Ananindeua", baseMeta: 12, baseFeitas: 10, campoMeta: 12, campoFeitas: 8, ultimaPlaca: "QVP-4A21", equipamento: "Cesto Duplo • Base PA" },
       { id: "SUP-02", nome: "Rafael Mendes", cargo: "Supervisor • Poda & Rede", base: "Belém", baseMeta: 10, baseFeitas: 10, campoMeta: 10, campoFeitas: 10, ultimaPlaca: "OTB-8C12", equipamento: "Guindauto • Campo PA" },
       { id: "SUP-03", nome: "André Souza", cargo: "Supervisor • Emergência", base: "Marituba", baseMeta: 12, baseFeitas: 9, campoMeta: 12, campoFeitas: 7, ultimaPlaca: "QVO-2D55", equipamento: "Cesto Simples • Campo PA" },
@@ -1019,9 +965,8 @@
       document.getElementById("tileCampo").textContent = campoFeitas;
       document.getElementById("tileCampoMeta").textContent = campoMeta;
 
-      // Mini barras por supervisor
       const bars = document.getElementById("miniBarsChart");
-      bars.innerHTML = supervisors.map((s, idx) => {
+      bars.innerHTML = supervisors.map((s) => {
         const st = getStatus(s);
         const h = Math.max(18, Math.round(st.pct));
         const muted = st.pct < 80 ? "muted-bar" : "";
@@ -1031,7 +976,6 @@
         </div>`;
       }).join("");
 
-      // Mini linha de evolução semanal (SVG)
       const pts = [18, 32, 46, 55, 72, 88, Math.max(40, totalFeitas)];
       const maxP = Math.max(...pts, 100);
       const coords = pts.map((v, i) => [10 + i * 36.5, 62 - (v / maxP) * 50]);
@@ -1101,6 +1045,7 @@
       const st = getStatus(s);
       const bPct = Math.round((s.baseFeitas / s.baseMeta) * 100);
       const cPct = Math.round((s.campoFeitas / s.campoMeta) * 100);
+      const gPct = Math.round(st.pct);
       const bFaltam = Math.max(0, s.baseMeta - s.baseFeitas);
       const cFaltam = Math.max(0, s.campoMeta - s.campoFeitas);
       const total = s.baseFeitas + s.campoFeitas;
@@ -1121,6 +1066,10 @@
       document.getElementById("detCampoSub").textContent = cFaltam ? `${cPct}% • Faltam ${cFaltam} caminhões` : "100% • Meta concluída!";
       document.getElementById("detCampoBar").style.width = `${Math.min(100, cPct)}%`;
 
+      document.getElementById("detGeralPct").textContent = `${gPct}%`;
+      document.getElementById("detGeralSub").textContent = `${total} de ${meta} inspeções`;
+      document.getElementById("detGeralBar").style.width = `${Math.min(100, gPct)}%`;
+
       document.getElementById("detPlaca").textContent = s.ultimaPlaca;
       document.getElementById("detPlacaSub").textContent = s.equipamento;
       document.getElementById("detRealizadas").textContent = total;
@@ -1129,7 +1078,7 @@
     }
 
     function updateFilterCount() {
-      let c = 1; // mês selecionado
+      let c = 1;
       if (state.filterSup !== "ALL") c++;
       if (state.filterStatus !== "ALL") c++;
       if (state.filterBase !== "ALL") c++;
@@ -1145,15 +1094,37 @@
       renderDetail();
     }
 
-    // Popula selects de supervisor
-    const supSel = document.getElementById("filterSupervisor");
-    const mSupSel = document.getElementById("mSupervisor");
-    supervisors.forEach((s) => {
-      supSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome} (${s.base})</option>`);
-      mSupSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome} — ${s.base}</option>`);
-    });
+    async function syncFromSheet() {
+      const pill = document.getElementById("syncStatus");
+      if (!SHEET_API_URL) {
+        pill.innerHTML = `<span class="sync-dot"></span><span>Atualizado • Aguardando URL da planilha</span>`;
+        render();
+        return;
+      }
+      try {
+        pill.innerHTML = `<span class="sync-dot" style="background:#d97706"></span><span>Sincronizando planilha...</span>`;
+        const res = await fetch(SHEET_API_URL);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          supervisors = data;
+          populateSupervisorSelect();
+        }
+        pill.innerHTML = `<span class="sync-dot"></span><span>Planilha sincronizada</span>`;
+        render();
+      } catch (err) {
+        pill.innerHTML = `<span class="sync-dot" style="background:#e11d48"></span><span>Erro ao sincronizar planilha</span>`;
+      }
+    }
 
-    // Listeners
+    const supSel = document.getElementById("filterSupervisor");
+    function populateSupervisorSelect() {
+      supSel.innerHTML = `<option value="ALL">Todos os supervisores</option>`;
+      supervisors.forEach((s) => {
+        supSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome} (${s.base})</option>`);
+      });
+    }
+    populateSupervisorSelect();
+
     document.querySelectorAll(".nav-pill button").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-pill button").forEach((b) => b.classList.remove("active"));
@@ -1185,45 +1156,17 @@
       render();
     });
 
-    document.getElementById("refreshBtn").addEventListener("click", render);
+    document.getElementById("refreshBtn").addEventListener("click", syncFromSheet);
+    document.getElementById("syncBtn").addEventListener("click", syncFromSheet);
 
-    // Modal
-    const backdrop = document.getElementById("modalBackdrop");
-    const openModal = (presetId) => {
-      if (presetId) mSupSel.value = presetId;
-      document.getElementById("mPlaca").value = "";
-      document.getElementById("mEquip").value = "";
-      backdrop.classList.add("open");
-    };
-    document.getElementById("openModalBtn").addEventListener("click", () => openModal(state.selectedId));
-    document.getElementById("quickAddBtn").addEventListener("click", () => openModal(state.selectedId));
-    document.getElementById("openQuickBtn").addEventListener("click", () => openModal(state.selectedId));
-    document.getElementById("closeModalBtn").addEventListener("click", () => backdrop.classList.remove("open"));
-    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); });
-
-    document.getElementById("saveInspBtn").addEventListener("click", () => {
-      const id = mSupSel.value;
-      const tipo = document.getElementById("mTipo").value;
-      const placa = document.getElementById("mPlaca").value.trim().toUpperCase();
-      const equip = document.getElementById("mEquip").value.trim();
-      const sup = supervisors.find((x) => x.id === id);
-      if (sup) {
-        if (tipo === "base") sup.baseFeitas += 1;
-        else sup.campoFeitas += 1;
-        if (placa) sup.ultimaPlaca = placa;
-        if (equip) sup.equipamento = `${equip} • ${tipo === "base" ? "Base" : "Campo"} PA`;
-        state.selectedId = sup.id;
-      }
-      backdrop.classList.remove("open");
-      render();
-    });
-
-    document.getElementById("copyBtn").addEventListener("click", () => {
+    function copySummary() {
       const s = supervisors.find((x) => x.id === state.selectedId);
       if (!s) return;
       const txt = `ELLCA Inspeção | ${s.nome} (${s.base}-PA) | Base: ${s.baseFeitas}/${s.baseMeta} | Campo: ${s.campoFeitas}/${s.campoMeta} | Última placa: ${s.ultimaPlaca}`;
       navigator.clipboard?.writeText(txt);
-    });
+    }
+    document.getElementById("copyBtn").addEventListener("click", copySummary);
+    document.getElementById("copyBtnText").addEventListener("click", copySummary);
 
     render();
   </script>
