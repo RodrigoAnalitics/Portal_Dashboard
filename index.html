@@ -984,6 +984,140 @@
       0%, 100% { opacity: 0.9; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.18); }
     }
+
+    /* ===== REFINAMENTO PREMIUM FOSCO (DARK MODE) ===== */
+    [data-theme="dark"] {
+      --bg-outer: #0d0c19;
+      --bg-shell: #141326;
+      --bg-card: #1c1b31;
+      --bg-dark: #18172b;
+      --bg-dark-row: #23213a;
+      --bg-dark-row-hover: #2d2a49;
+      --violet: #6858d6;
+      --violet-soft: #8e81e8;
+      --violet-pale: rgba(104, 88, 214, 0.16);
+      --violet-grad: linear-gradient(145deg, #4b409c 0%, #5e50bd 52%, #7365d1 100%);
+      --ink: #dcdaf0;
+      --muted: #9896b3;
+      --border: rgba(255, 255, 255, 0.07);
+      --shadow-shell: 0 24px 60px rgba(0, 0, 0, 0.36);
+      --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Branco mais fraco (off-white fosco) onde estava branco puro */
+    [data-theme="dark"] .nav-pill {
+      background: #e9e7f4;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    [data-theme="dark"] .nav-pill button {
+      color: #4f4d68;
+    }
+    [data-theme="dark"] .nav-pill button:hover {
+      color: #211f38;
+      background: rgba(104, 88, 214, 0.08);
+    }
+    [data-theme="dark"] .nav-pill button.active {
+      background: var(--violet-grad);
+      color: #f1effc;
+      box-shadow: 0 6px 14px rgba(75, 64, 156, 0.32);
+    }
+    [data-theme="dark"] .filter-count {
+      background: #e5e3f2;
+      color: #211f38;
+    }
+    [data-theme="dark"] .dark-board {
+      background: #eae8f4;
+      color: #232138;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+    }
+    [data-theme="dark"] .list-title {
+      color: #232138;
+    }
+    [data-theme="dark"] .sup-row {
+      background: #e0ddf0;
+      border: 1px solid #d4d0e7;
+    }
+    [data-theme="dark"] .sup-row:hover {
+      background: #d7d3eb;
+    }
+    [data-theme="dark"] .sup-name,
+    [data-theme="dark"] .sup-pct {
+      color: #232138;
+    }
+    [data-theme="dark"] .sup-sub {
+      color: #5e5c78;
+    }
+    [data-theme="dark"] .board-tabs-wrap {
+      background: #e9e7f4;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+    [data-theme="dark"] .board-tab {
+      color: #5b5975;
+    }
+    [data-theme="dark"] .board-tab .tab-num {
+      background: rgba(35, 33, 56, 0.08);
+      color: #232138;
+    }
+    [data-theme="dark"] .board-tab.active {
+      background: var(--violet-grad);
+      color: #f1effc;
+    }
+    [data-theme="dark"] .board-tab.active .tab-num {
+      background: rgba(255, 255, 255, 0.2);
+      color: #f1effc;
+    }
+
+    /* Cartão azul/violeta (detail-panel) 100% degradê fosco sem preto */
+    [data-theme="dark"] .detail-panel {
+      background: linear-gradient(145deg, #473e8e 0%, #584db0 55%, #6a5ec4 100%);
+      color: #f1effc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 36px rgba(56, 48, 120, 0.28);
+    }
+    [data-theme="dark"] .detail-panel .d-card {
+      background: rgba(235, 232, 252, 0.12);
+      border: 1px solid rgba(235, 232, 252, 0.18);
+    }
+    [data-theme="dark"] .detail-panel .d-card:hover {
+      background: rgba(235, 232, 252, 0.19);
+      border-color: rgba(235, 232, 252, 0.3);
+    }
+    [data-theme="dark"] .detail-panel .d-bar {
+      background: rgba(235, 232, 252, 0.2);
+    }
+    [data-theme="dark"] .detail-panel .d-bar > span {
+      background: #e9e7f6;
+    }
+    [data-theme="dark"] .detail-panel .btn-white {
+      background: #e9e7f6;
+      color: #362e73;
+      box-shadow: 0 8px 18px rgba(54, 46, 115, 0.24);
+    }
+    [data-theme="dark"] .detail-panel .btn-white:hover {
+      background: #f4f2fc;
+    }
+    [data-theme="dark"] .detail-panel .btn-ghost-light {
+      background: rgba(235, 232, 252, 0.14);
+      border-color: rgba(235, 232, 252, 0.28);
+      color: #f1effc;
+    }
+    [data-theme="dark"] .sup-row.active .status-chip {
+      background: #eae8f6;
+      color: #42388a;
+    }
+    [data-theme="dark"] .mini-tile.active-tile {
+      background: linear-gradient(145deg, #473e8e 0%, #584db0 55%, #6a5ec4 100%);
+      color: #f1effc;
+      box-shadow: 0 8px 18px rgba(56, 48, 120, 0.28);
+    }
+    [data-theme="dark"] .chart-tooltip {
+      background: #e9e7f4;
+      color: #232138;
+      border-color: rgba(35, 33, 56, 0.1);
+    }
   </style>
 </head>
 <body>
