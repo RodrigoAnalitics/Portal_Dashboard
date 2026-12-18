@@ -747,6 +747,243 @@
       border-color: var(--violet-soft);
       color: var(--violet);
     }
+
+    /* ===== LOGO ELLCA ===== */
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: transparent;
+      filter: drop-shadow(0 4px 10px rgba(94, 77, 245, 0.22));
+      transition: transform 0.25s ease;
+    }
+    .brand:hover .brand-logo {
+      transform: scale(1.06);
+    }
+
+    /* ===== MAIS HOVER EFFECTS ===== */
+    .kpi-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--violet-soft);
+      box-shadow: 0 18px 36px rgba(94, 77, 245, 0.16);
+    }
+    .mini-tile {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mini-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--violet-soft);
+      box-shadow: 0 8px 18px rgba(94, 77, 245, 0.14);
+    }
+    .truck-banner {
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .truck-banner:hover {
+      transform: translateY(-2px);
+      border-color: var(--violet-soft);
+    }
+    .bar-col {
+      cursor: pointer;
+      position: relative;
+    }
+    .bar-fill {
+      transition: height 0.35s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .bar-col:hover .bar-fill {
+      transform: scaleY(1.06);
+      filter: brightness(1.12);
+    }
+    .bar-data-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      transition: opacity 0.2s ease;
+    }
+    .spark-data-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      fill: var(--ink);
+      text-anchor: middle;
+      transition: opacity 0.2s ease;
+    }
+    body.hide-data-labels .bar-data-lbl,
+    body.hide-data-labels .spark-data-lbl {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spark-dot-hit {
+      cursor: pointer;
+      transition: r 0.18s ease;
+    }
+    .spark-dot-hit:hover {
+      r: 5.5;
+    }
+    .sup-row {
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sup-row:hover {
+      transform: translateX(4px);
+    }
+    .d-card {
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .d-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    .badge-count, .back-btn, .sync-pill, .btn-white, .btn-ghost-light {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .badge-count:hover, .back-btn:hover, .btn-ghost-light:hover {
+      transform: translateY(-2px);
+      border-color: var(--violet-soft);
+    }
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(21, 20, 39, 0.24);
+    }
+
+    /* ===== INVERSÃO NO DARK MODE: O QUE ERA PRETO NA LIGHT FICA BRANCO NA DARK ===== */
+    [data-theme="dark"] .nav-pill {
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="dark"] .nav-pill button {
+      color: #4b4963;
+    }
+    [data-theme="dark"] .nav-pill button:hover {
+      color: #17162a;
+      background: rgba(94, 77, 245, 0.08);
+    }
+    [data-theme="dark"] .nav-pill button.active {
+      background: var(--violet);
+      color: #fff;
+    }
+    [data-theme="dark"] .filter-count {
+      background: #ffffff;
+      color: #151427;
+      font-weight: 800;
+    }
+    [data-theme="dark"] .dark-board {
+      background: #ffffff;
+      color: #17162a;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48);
+    }
+    [data-theme="dark"] .list-title {
+      color: #17162a;
+    }
+    [data-theme="dark"] .sup-row {
+      background: #f4f3fb;
+      border: 1px solid #e6e4f3;
+    }
+    [data-theme="dark"] .sup-row:hover {
+      background: #ebe8fc;
+    }
+    [data-theme="dark"] .sup-row.active {
+      background: var(--violet-grad);
+      border-color: transparent;
+    }
+    [data-theme="dark"] .sup-name,
+    [data-theme="dark"] .sup-pct {
+      color: #17162a;
+    }
+    [data-theme="dark"] .sup-sub {
+      color: #6b6985;
+    }
+    [data-theme="dark"] .sup-row.active .sup-name,
+    [data-theme="dark"] .sup-row.active .sup-pct {
+      color: #fff;
+    }
+    [data-theme="dark"] .sup-row.active .sup-sub {
+      color: #e8e5ff;
+    }
+    [data-theme="dark"] .sup-avatar {
+      background: rgba(94, 77, 245, 0.14);
+      color: #4f3ee6;
+      border-color: rgba(94, 77, 245, 0.25);
+    }
+    [data-theme="dark"] .sup-row.active .sup-avatar {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    [data-theme="dark"] .chip-ok { background: #e7f9ee; color: #15803d; }
+    [data-theme="dark"] .chip-warn { background: #fef3c7; color: #b45309; }
+    [data-theme="dark"] .chip-bad { background: #ffe4e6; color: #be123c; }
+    [data-theme="dark"] .sup-row.active .status-chip { background: #fff; color: var(--violet); }
+    [data-theme="dark"] .kpi-card:hover {
+      box-shadow: 0 18px 38px rgba(109, 93, 251, 0.28);
+    }
+
+    /* ===== TOGGLE RÓTULOS DE DADOS ===== */
+    .data-labels-toggle {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(23, 22, 42, 0.03);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .data-labels-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--violet-soft);
+      color: var(--violet);
+    }
+    .data-labels-toggle.active {
+      background: var(--violet-pale);
+      border-color: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    /* ===== TOOLTIP FLUTUANTE ===== */
+    .chart-tooltip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #151427;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translate(-50%, -115%) scale(0.96);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -115%) scale(1);
+    }
+    [data-theme="dark"] .chart-tooltip {
+      background: #ffffff;
+      color: #151427;
+      border-color: rgba(21, 20, 39, 0.12);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Pulso suave da bolinha viajante */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
   </style>
 </head>
 <body>
@@ -754,7 +991,7 @@
     <!-- TOPBAR -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">EL</div>
+        <img src="logo_ellca.png" alt="ELLCA" class="brand-logo" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div class="brand-mark" style="display:none">EL</div>
         <div>
           <div class="brand-title">ELLCA</div>
           <div class="brand-sub">Inspeção de Caminhões • Base & Campo</div>
@@ -902,6 +1139,7 @@
         <option value="Outubro 2026">Outubro 2026</option>
       </select>
       <input type="text" class="filter-input" id="filterSearch" placeholder="Buscar supervisor ou placa..." />
+      <button class="data-labels-toggle" id="dataLabelsToggle" title="Mostrar ou ocultar rótulos de dados nos gráficos">🏷 Rótulos: ON</button>
     </section>
 
     <!-- PAINEL INFERIOR ESCURO (MESTRE-DETALHE) -->
@@ -1078,19 +1316,50 @@
         const st = getStatus(s);
         const h = Math.max(18, Math.round(st.pct));
         const muted = st.pct < 80 ? "muted-bar" : "";
-        return `<div class="bar-col" title="${s.nome}: ${Math.round(st.pct)}%">
+        const totalS = s.baseFeitas + s.campoFeitas;
+        const metaS = s.baseMeta + s.campoMeta;
+        return `<div class="bar-col" data-tip="${s.nome} (${s.base})<br><b>${Math.round(st.pct)}%</b> • ${totalS}/${metaS} caminhões">
+          <span class="bar-data-lbl">${Math.round(st.pct)}%</span>
           <div class="bar-fill ${muted}" style="height:${h}%"></div>
           <span class="bar-lbl">${s.nome.split(" ")[0].slice(0, 3)}</span>
         </div>`;
       }).join("");
 
       const pts = [18, 32, 46, 55, 72, 88, Math.max(40, totalFeitas)];
+      const ptLabels = ["Sem 1", "Sem 2", "Sem 3", "Sem 4", "Sem 5", "Sem 6", "Atual"];
       const maxP = Math.max(...pts, 100);
-      const coords = pts.map((v, i) => [10 + i * 36.5, 62 - (v / maxP) * 50]);
+      const coords = pts.map((v, i) => [12 + i * 36, 58 - (v / maxP) * 42]);
       const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
-      const sparkColor = document.body.getAttribute("data-theme") === "dark" ? "#8f82ff" : "#5e4df5";
-      const dots = coords.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="3.6" fill="#fff" stroke="${sparkColor}" stroke-width="2.2" />`).join("");
-      document.getElementById("sparkChart").innerHTML = `<path d="${d}" fill="none" stroke="${sparkColor}" stroke-width="2.4" stroke-linecap="round"/>${dots}`;
+      const areaD = `${d} L${coords[coords.length - 1][0].toFixed(1)},66 L${coords[0][0].toFixed(1)},66 Z`;
+      const isDark = document.body.getAttribute("data-theme") === "dark";
+      const sparkColor = isDark ? "#8f82ff" : "#5e4df5";
+      const gradTop = isDark ? "rgba(143,130,255,0.42)" : "rgba(94,77,245,0.28)";
+      const gradBot = isDark ? "rgba(143,130,255,0.0)" : "rgba(94,77,245,0.0)";
+
+      const dots = coords.map((c, i) =>
+        `<circle class="spark-dot-hit" cx="${c[0]}" cy="${c[1]}" r="3.4" fill="#fff" stroke="${sparkColor}" stroke-width="2" data-tip="${ptLabels[i]}<br><b>${pts[i]}</b> inspeções acumuladas" />`
+      ).join("");
+      const labels = coords.map((c, i) =>
+        `<text class="spark-data-lbl" x="${c[0]}" y="${c[1] - 8}">${pts[i]}</text>`
+      ).join("");
+
+      document.getElementById("sparkChart").innerHTML = `
+        <defs>
+          <linearGradient id="sparkAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${gradTop}" />
+            <stop offset="100%" stop-color="${gradBot}" />
+          </linearGradient>
+        </defs>
+        <path d="${areaD}" fill="url(#sparkAreaGrad)" />
+        <path id="sparkLinePath" d="${d}" fill="none" stroke="${sparkColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        ${labels}
+        ${dots}
+        <circle r="4.6" fill="${sparkColor}" stroke="#ffffff" stroke-width="2" style="filter:drop-shadow(0 0 6px ${sparkColor});">
+          <animateMotion dur="11s" repeatCount="indefinite" path="${d}" />
+        </circle>
+      `;
+
+      bindTooltips();
     }
 
     function renderBoard(filtered) {
@@ -1278,7 +1547,40 @@
     document.getElementById("copyBtnText").addEventListener("click", copySummary);
 
 
+
+    // ===== TOOLTIP FLUTUANTE =====
+    const tooltipEl = document.getElementById("chartTooltip");
+    function bindTooltips() {
+      document.querySelectorAll("[data-tip]").forEach((el) => {
+        el.onmouseenter = (e) => {
+          tooltipEl.innerHTML = el.getAttribute("data-tip");
+          tooltipEl.classList.add("visible");
+          moveTooltip(e);
+        };
+        el.onmousemove = moveTooltip;
+        el.onmouseleave = () => tooltipEl.classList.remove("visible");
+      });
+    }
+    function moveTooltip(e) {
+      tooltipEl.style.left = `${e.clientX}px`;
+      tooltipEl.style.top = `${e.clientY - 10}px`;
+    }
+
+    // ===== TOGGLE DE RÓTULOS DE DADOS =====
+    const dataLabelsBtn = document.getElementById("dataLabelsToggle");
+    let showLabels = localStorage.getItem("ellca_inspecao_labels") !== "off";
+    function applyDataLabels(on) {
+      showLabels = on;
+      document.body.classList.toggle("hide-data-labels", !on);
+      dataLabelsBtn.classList.toggle("active", on);
+      dataLabelsBtn.textContent = on ? "🏷 Rótulos: ON" : "🏷 Rótulos: OFF";
+      localStorage.setItem("ellca_inspecao_labels", on ? "on" : "off");
+    }
+    dataLabelsBtn.addEventListener("click", () => applyDataLabels(!showLabels));
+    applyDataLabels(showLabels);
+
     // ===== ALTERNAR TEMA (CLARO / DARK) =====
+
     const themeToggleBtn = document.getElementById("themeToggle");
     function applyTheme(theme) {
       const isDark = theme === "dark";
@@ -1300,5 +1602,6 @@
     const savedTheme = localStorage.getItem("ellca_inspecao_theme") || "light";
     applyTheme(savedTheme);
   </script>
+<div id="chartTooltip" class="chart-tooltip" role="status" aria-live="polite"></div>
 </body>
 </html>
