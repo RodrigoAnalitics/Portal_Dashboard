@@ -1,589 +1,1231 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal ELLCA — Suite de Dashboards (Cores Originais + PA)</title>
+  <title>ELLCA • Inspeção de Base e Campo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       portal.css — Temas base + Paletas fiéis às 4 imagens de referência
-       ========================================================================== */
     :root {
-      --bg-app: #070d16;
-      --bg-surface: rgba(14, 24, 38, 0.88);
-      --bg-surface-strong: #111d2e;
-      --border-subtle: rgba(148, 163, 184, 0.2);
-      --text-primary: #f8fafc;
-      --text-muted: #94a3b8;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
-
-      /* Paleta 1: Inspeção & Faturamento (Finnova: violeta/índigo + claro) */
-      --m1-bg: #f5f4fb;
-      --m1-surface: #ffffff;
-      --m1-ink: #1e1b4b;
-      --m1-muted: #64748b;
-      --m1-accent: #5b4df5;
-      --m1-accent-2: #7c6cf6;
-      --m1-dark-panel: #191736;
-      --m1-detail-grad: linear-gradient(135deg, #4b3fe0 0%, #6d5dfc 55%, #8b7dff 100%);
-
-      /* Paleta 2: Estrutura & Frota (Dropify: lavanda/roxo + cinza claro) */
-      --m2-bg: #e6e4f2;
-      --m2-surface: #f7f7fb;
-      --m2-card: #ffffff;
-      --m2-ink: #1f1d2e;
-      --m2-muted: #6b6880;
-      --m2-accent: #7e67e6;
-      --m2-accent-soft: #b8a8f8;
-      --m2-dark: #1f1d2e;
-
-      /* Paleta 3: Almoxarifado EPI/EPC (PickShipHub: marinho profundo + laranja) */
-      --m3-sidebar: #091d36;
-      --m3-bg: #f4f6f9;
-      --m3-surface: #ffffff;
-      --m3-ink: #0f172a;
-      --m3-muted: #64748b;
-      --m3-accent: #f97316;
-      --m3-accent-2: #fb923c;
-      --m3-navy-card: #0b223f;
-
-      /* Paleta 4: Financeiro (Personal Finance: azul-petróleo escuro + ciano) */
-      --m4-bg-dark: #061826;
-      --m4-surface-dark: #0c263b;
-      --m4-bg-hybrid: #647a96;
-      --m4-bg-light: #e7eef6;
-      --m4-surface-light: #ffffff;
-      --m4-cyan: #18b6d9;
-      --m4-teal: #0f768c;
-      --m4-ink: #e6f4fa;
-      --m4-muted: #93b5c9;
-    }
-
-    html[data-theme="light"] {
-      --bg-app: #eef2f7;
-      --bg-surface: rgba(255, 255, 255, 0.92);
-      --bg-surface-strong: #ffffff;
-      --border-subtle: rgba(15, 23, 42, 0.12);
-      --text-primary: #0f172a;
-      --text-muted: #475569;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --bg-outer: #ecebf4;
+      --bg-shell: #f8f8fc;
+      --bg-card: #ffffff;
+      --bg-dark: #151427;
+      --bg-dark-row: #201f36;
+      --bg-dark-row-hover: #292746;
+      --violet: #5e4df5;
+      --violet-soft: #8173fa;
+      --violet-pale: #eeecff;
+      --violet-grad: linear-gradient(135deg, #5d4df4 0%, #7668f8 55%, #8a7dfb 100%);
+      --ink: #17162a;
+      --muted: #6f6e86;
+      --border: #ebeaf4;
+      --ok: #16a34a;
+      --ok-bg: #e7f9ee;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --bad: #e11d48;
+      --bad-bg: #ffe4e6;
+      --info: #0284c7;
+      --info-bg: #e0f2fe;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-shell: 0 24px 60px rgba(21, 20, 39, 0.12);
+      --shadow-card: 0 10px 26px rgba(23, 22, 42, 0.045);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg-app);
-      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 12% 10%, #f5f4ff 0%, var(--bg-outer) 58%, #e4e2f2 100%);
+      color: var(--ink);
       min-height: 100vh;
-      padding: 18px;
+      padding: 20px;
     }
 
-    /* Topbar Portal ELLCA */
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      background: var(--bg-shell);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px 24px;
+      box-shadow: var(--shadow-shell);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    /* TOPBAR */
     .topbar {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
-      background: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 12px 18px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #5b4df5, #0ea5e9);
-      display: grid; place-items: center; font-weight: 800; color: #fff;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
-    .brand-title { font-weight: 700; font-size: 0.98rem; }
-    .brand-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--violet-grad);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 8px 18px rgba(94, 77, 245, 0.35);
+    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; color: var(--ink); }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
 
-    .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-btn {
-      border: 1px solid var(--border-subtle);
-      background: transparent;
-      color: var(--text-primary);
-      padding: 8px 14px;
+    .top-center {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge-count {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-dark);
+      padding: 6px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      flex-wrap: wrap;
+    }
+    .nav-pill button {
+      border: none;
+      background: transparent;
+      color: #c7c6dc;
+      font-size: 12.5px;
       font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
       cursor: pointer;
       transition: 0.2s ease;
     }
-    .nav-btn.active, .nav-btn:hover { background: #5b4df5; color: #fff; border-color: transparent; }
+    .nav-pill button:hover { color: #fff; }
+    .nav-pill button.active {
+      background: var(--violet);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(94, 77, 245, 0.42);
+    }
 
-    .session-box { display: flex; align-items: center; gap: 10px; font-size: 0.82rem; flex-wrap: wrap; }
-    .pill-uf {
-      background: rgba(91, 77, 245, 0.16);
-      color: #a5b4fc;
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.15s ease;
+    }
+    .icon-btn:hover { border-color: var(--violet-soft); color: var(--violet); }
+    .avatar-top {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e1b4b, #5e4df5);
+      color: #fff;
       font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 12px rgba(21, 20, 39, 0.14);
     }
-    html[data-theme="light"] .pill-uf { color: #3730a3; }
 
-    .view { display: none; animation: fadeIn 0.22s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
-    .col-3 { grid-column: span 3; }
-    .col-4 { grid-column: span 4; }
-    .col-5 { grid-column: span 5; }
-    .col-6 { grid-column: span 6; }
-    .col-7 { grid-column: span 7; }
-    .col-8 { grid-column: span 8; }
-    .col-9 { grid-column: span 9; }
-
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
-    .section-title { font-size: 1rem; font-weight: 700; }
-    .muted { font-size: 0.82rem; opacity: 0.78; }
-
-    .mini-bars { display: flex; align-items: flex-end; gap: 6px; height: 54px; margin-top: 10px; }
-    .mini-bars span { flex: 1; border-radius: 6px 6px 0 0; }
-
-    .progress-track { height: 8px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; margin-top: 6px; }
-    .progress-fill { height: 100%; border-radius: 999px; }
-
-    .chip { font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.2); }
-
-    /* ==========================================================================
-       1. MÓDULO INSPEÇÃO & FATURAMENTO — Paleta Finnova
-       ========================================================================== */
-    .shell-finnova {
-      background: var(--m1-bg);
-      color: var(--m1-ink);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+    /* HEADER DO MÓDULO */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .shell-finnova .card {
-      background: var(--m1-surface);
-      border-radius: 18px;
-      padding: 16px;
-      border: 1px solid rgba(30, 27, 75, 0.08);
-      box-shadow: 0 8px 24px rgba(30, 27, 75, 0.05);
+    .page-header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
-    .shell-finnova .kpi-label { font-size: 0.78rem; color: var(--m1-muted); margin-bottom: 6px; }
-    .shell-finnova .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--m1-ink); }
-    .shell-finnova .kpi-delta { font-size: 0.76rem; margin-top: 6px; color: var(--m1-accent); font-weight: 600; }
-    .shell-finnova .mini-bars span { background: linear-gradient(180deg, var(--m1-accent-2), var(--m1-accent)); }
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .page-title { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+    .page-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
-    .finnova-topbar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    .page-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: var(--violet);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(94, 77, 245, 0.3);
+      transition: 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); background: #4f3ee6; }
+
+    /* KPI GRID (4 CARDS) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 196px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .kpi-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+    }
+    .kpi-icon.red { background: var(--bad-bg); color: var(--bad); }
+    .kpi-icon.violet { background: var(--violet-pale); color: var(--violet); }
+    .kpi-icon.cyan { background: var(--info-bg); color: var(--info); }
+    .kpi-icon.green { background: var(--ok-bg); color: var(--ok); }
+
+    .kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; color: var(--ink); }
+    .kpi-value span { font-size: 15px; font-weight: 600; color: var(--muted); }
+    .kpi-delta { font-size: 11.5px; font-weight: 600; margin-top: 6px; display: inline-flex; align-items: center; gap: 4px; }
+    .kpi-delta.down { color: var(--bad); }
+    .kpi-delta.up { color: var(--violet); }
+    .kpi-delta.info { color: var(--info); }
+
+    /* Mini ilustração caminhão (Card 1) */
+    .truck-banner {
+      margin-top: 12px;
+      background: linear-gradient(135deg, #f7f6fd 0%, #eeecff 100%);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #e5e2fa;
+    }
+    .truck-meta { font-size: 11.5px; color: var(--muted); }
+    .truck-meta strong { display: block; color: var(--ink); font-size: 12.5px; }
+
+    /* Mini barras (Card 2) */
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 7px;
+      height: 70px;
+      margin-top: 12px;
+    }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .bar-fill {
+      width: 100%;
+      max-width: 16px;
+      border-radius: 6px 6px 4px 4px;
+      background: linear-gradient(180deg, #988df9 0%, var(--violet) 100%);
+      transition: height 0.35s ease;
+    }
+    .bar-fill.muted-bar { background: linear-gradient(180deg, #d7d3fc 0%, #b7b0fa 100%); }
+    .bar-lbl { font-size: 9.5px; color: var(--muted); font-weight: 600; }
+
+    /* Mini linha SVG (Card 3) */
+    .spark-wrap { margin-top: 12px; height: 70px; width: 100%; }
+
+    /* 3 cartões de status (Card 4) */
+    .status-stack {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mini-tile {
+      border-radius: 14px;
+      padding: 10px 9px;
+      background: #f5f4fb;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 74px;
+    }
+    .mini-tile.active-tile {
+      background: var(--violet-grad);
+      color: #fff;
+      border: none;
+      box-shadow: 0 8px 18px rgba(94, 77, 245, 0.32);
+    }
+    .mini-tile small { font-size: 10px; opacity: 0.78; font-weight: 600; }
+    .mini-tile strong { font-size: 15px; font-weight: 800; }
+
+    /* FILTROS */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-right: 4px;
+    }
+    .filter-count {
+      background: var(--bg-dark);
+      color: #fff;
+      font-size: 11px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    .filter-select, .filter-input {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 12.5px;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 500;
+      outline: none;
+      min-width: 155px;
+      box-shadow: 0 4px 12px rgba(23, 22, 42, 0.03);
+    }
+    .filter-select:focus, .filter-input:focus { border-color: var(--violet-soft); }
+    .filter-input { flex: 1; min-width: 190px; }
+
+    /* PAINEL INFERIOR ESCURO (MESTRE-DETALHE) */
+    .dark-board {
+      background: var(--bg-dark);
+      border-radius: 26px;
+      padding: 16px 20px 20px;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 22px 46px rgba(21, 20, 39, 0.25);
+    }
+
+    .board-top-tabs {
+      display: flex;
+      justify-content: center;
+      margin-top: -32px;
       margin-bottom: 16px;
     }
-    .finnova-pills { display: flex; flex-wrap: wrap; gap: 6px; background: var(--m1-dark-panel); padding: 6px; border-radius: 999px; }
-    .finnova-pill { color: #cbd5e1; font-size: 0.8rem; padding: 6px 14px; border-radius: 999px; }
-    .finnova-pill.active { background: var(--m1-accent); color: #fff; font-weight: 700; }
-
-    .master-detail { display: grid; grid-template-columns: 1fr 1.5fr; gap: 14px; }
-    .finnova-dark-list { background: var(--m1-dark-panel); color: #fff; border-radius: 20px; padding: 16px; }
-    .item-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 12px; border-radius: 12px; margin-bottom: 8px; cursor: pointer;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid transparent;
+    .board-tabs-wrap {
+      background: #fff;
+      padding: 6px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 12px 26px rgba(21, 20, 39, 0.18);
     }
-    .item-row.selected { background: var(--m1-accent); border-color: #a5b4fc; }
-    .finnova-detail { background: var(--m1-detail-grad); color: #fff; border-radius: 20px; padding: 18px; }
-    .finnova-subcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
-    .finnova-subcard { background: rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 12px; }
-
-    /* ==========================================================================
-       2. MÓDULO ESTRUTURA & FROTA — Paleta Dropify
-       ========================================================================== */
-    .shell-dropify {
-      background: var(--m2-bg);
-      color: var(--m2-ink);
-      border-radius: 24px;
-      padding: 20px;
-      box-shadow: var(--shadow);
+    .board-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.2s ease;
     }
-    .dropify-frame {
-      display: grid; grid-template-columns: 210px 1fr; gap: 16px;
-      background: var(--m2-surface); border-radius: 20px; padding: 16px;
+    .board-tab .tab-num {
+      background: var(--bg-shell);
+      color: var(--ink);
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
     }
-    .dropify-side { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .dropify-nav-item { padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; color: var(--m2-muted); margin-bottom: 4px; }
-    .dropify-nav-item.active { background: var(--m2-accent); color: #fff; font-weight: 700; }
-    .shell-dropify .card { background: var(--m2-card); border-radius: 18px; padding: 16px; border: 1px solid rgba(126, 103, 230, 0.12); }
-    .shell-dropify .kpi-label { font-size: 0.78rem; color: var(--m2-muted); }
-    .shell-dropify .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--m2-ink); }
-    .shell-dropify .mini-bars span { background: linear-gradient(180deg, var(--m2-accent-soft), var(--m2-accent)); }
-
-    /* ==========================================================================
-       3. MÓDULO ALMOXARIFADO EPI/EPC — Paleta PickShipHub
-       ========================================================================== */
-    .shell-pickship {
-      display: grid; grid-template-columns: 225px 1fr;
-      background: var(--m3-bg); color: var(--m3-ink);
-      border-radius: 24px; overflow: hidden; box-shadow: var(--shadow);
+    .board-tab.active {
+      background: var(--violet);
+      color: #fff;
     }
-    .pickship-side { background: var(--m3-sidebar); color: #e2e8f0; padding: 18px 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .pickship-item { padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; margin-bottom: 4px; }
-    .pickship-item.active { background: var(--m3-accent); color: #fff; font-weight: 700; }
-    .pickship-main { padding: 20px; }
-    .shell-pickship .card { background: var(--m3-surface); border-radius: 16px; padding: 16px; border: 1px solid #e2e8f0; }
-    .shell-pickship .card-navy { background: var(--m3-navy-card); color: #fff; border: none; }
-    .shell-pickship .kpi-label { font-size: 0.76rem; color: var(--m3-muted); font-weight: 600; }
-    .shell-pickship .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--m3-ink); }
-    .shell-pickship .card-navy .kpi-val { color: #fff; }
-
-    /* ==========================================================================
-       4. MÓDULO FINANCEIRO — Paleta Personal Finance (3 variações)
-       ========================================================================== */
-    .shell-finance {
-      border-radius: 24px; padding: 20px; box-shadow: var(--shadow);
-      transition: background 0.25s ease, color 0.25s ease;
+    .board-tab.active .tab-num {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
     }
-    .shell-finance[data-fin-mode="dark"] { background: var(--m4-bg-dark); color: var(--m4-ink); }
-    .shell-finance[data-fin-mode="hybrid"] { background: var(--m4-bg-hybrid); color: var(--m4-ink); }
-    .shell-finance[data-fin-mode="light"] { background: var(--m4-bg-light); color: #0f2942; }
 
-    .shell-finance .card {
-      border-radius: 18px; padding: 16px;
-      border: 1px solid rgba(24, 182, 217, 0.22);
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr;
+      gap: 18px;
+      align-items: stretch;
     }
-    .shell-finance[data-fin-mode="dark"] .card { background: var(--m4-surface-dark); }
-    .shell-finance[data-fin-mode="hybrid"] .card { background: rgba(12, 38, 59, 0.88); }
-    .shell-finance[data-fin-mode="light"] .card { background: var(--m4-surface-light); border-color: rgba(15, 118, 140, 0.16); }
-    .shell-finance .kpi-label { font-size: 0.78rem; opacity: 0.78; margin-bottom: 6px; }
-    .shell-finance .kpi-val { font-size: 1.5rem; font-weight: 800; }
-    .shell-finance .mini-bars span { background: linear-gradient(180deg, var(--m4-cyan), var(--m4-teal)); }
 
-    /* Mapa PA destaque */
-    .pa-region {
-      fill: rgba(249, 115, 22, 0.35);
-      stroke: #fb923c;
-      stroke-width: 2.6;
-      filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.55));
+    .list-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e4e3f4;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .other-uf { fill: rgba(148, 163, 184, 0.22); stroke: rgba(100, 116, 139, 0.45); stroke-width: 1; }
-    .route-line { stroke: #7e67e6; stroke-width: 2.6; stroke-dasharray: 5 4; fill: none; }
 
-    @media (max-width: 980px) {
-      .grid-4, .grid-3, .master-detail, .finnova-subcards, .dropify-frame, .shell-pickship { grid-template-columns: 1fr; }
-      .col-3, .col-4, .col-5, .col-6, .col-7, .col-8, .col-9 { grid-column: span 12; }
+    .sup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .sup-list::-webkit-scrollbar { width: 5px; }
+    .sup-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+
+    .sup-row {
+      display: grid;
+      grid-template-columns: 40px 1.2fr auto auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-dark-row);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 11px 13px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .sup-row:hover { background: var(--bg-dark-row-hover); }
+    .sup-row.active {
+      background: var(--violet-grad);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 24px rgba(94, 77, 245, 0.35);
+    }
+
+    .sup-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+    }
+    .sup-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .sup-sub { font-size: 11px; color: #a7a5c6; margin-top: 2px; }
+    .sup-row.active .sup-sub { color: #e8e5ff; }
+
+    .status-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .chip-ok { background: rgba(22, 163, 74, 0.2); color: #86efac; }
+    .chip-warn { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .chip-bad { background: rgba(244, 63, 94, 0.22); color: #fecdd3; }
+    .sup-row.active .status-chip { background: #fff; color: var(--violet); }
+
+    .sup-pct { font-size: 14px; font-weight: 800; text-align: right; color: #fff; }
+
+    /* PAINEL DE DETALHE VIOLETA */
+    .detail-panel {
+      background: var(--violet-grad);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .detail-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .detail-eyebrow { font-size: 11px; color: #e5e2ff; font-weight: 500; margin-bottom: 4px; }
+    .detail-code { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .detail-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .detail-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .detail-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .d-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 118px;
+      transition: 0.2s ease;
+    }
+    .d-card:hover { background: rgba(255, 255, 255, 0.22); }
+    .d-card-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #edeaff; font-weight: 600; }
+    .d-card-val { font-size: 22px; font-weight: 800; color: #fff; margin: 6px 0 4px; }
+    .d-card-sub { font-size: 11px; color: #e2deff; }
+    .d-bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; margin-top: 8px; }
+    .d-bar > span { display: block; height: 100%; border-radius: 999px; background: #fff; }
+
+    .d-card-add {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      gap: 6px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .d-card-add:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .detail-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 14px;
+    }
+    .footer-stats {
+      display: flex;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .f-stat small { display: block; font-size: 11px; color: #e2deff; }
+    .f-stat strong { font-size: 18px; font-weight: 800; color: #fff; }
+
+    .footer-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost-light {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--ink);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(21, 20, 39, 0.16);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 14, 30, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 460px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .form-grid { display: grid; gap: 11px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal label { display: block; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; color: var(--muted); }
+    .modal input, .modal select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .board-grid { grid-template-columns: 1fr; }
+      .detail-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-top { grid-template-columns: 1fr; }
+      .detail-person { justify-content: flex-start; }
+    }
+    @media (max-width: 640px) {
+      body { padding: 10px; }
+      .app-shell { padding: 14px; border-radius: 20px; }
+      .kpi-grid, .detail-cards { grid-template-columns: 1fr; }
+      .page-title { font-size: 21px; }
+      .board-top-tabs { margin-top: 0; }
+      .sup-row { grid-template-columns: 36px 1fr auto; }
+      .status-chip { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">EL</div>
-      <div>
-        <div class="brand-title">Portal ELLCA • Suite de Dashboards</div>
-        <div class="brand-sub" id="sessionInfo">Usuário: rodrigo.lopes (Analista de Dados) • Cores originais das referências</div>
+  <div class="app-shell">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">EL</div>
+        <div>
+          <div class="brand-title">ELLCA</div>
+          <div class="brand-sub">Inspeção de Caminhões • Base & Campo</div>
+        </div>
       </div>
-    </div>
 
-    <nav class="nav-tabs" aria-label="Módulos">
-      <button class="nav-btn active" data-view="inspecao">1. Inspeção & Faturamento</button>
-      <button class="nav-btn" data-view="estrutura">2. Estrutura & Frota (PA)</button>
-      <button class="nav-btn" data-view="epi">3. Almoxarifado EPI/EPC</button>
-      <button class="nav-btn" data-view="financeiro">4. Financeiro</button>
-    </nav>
+      <div class="top-center">
+        <div class="badge-count" id="totalTrucksBadge" title="Total de inspeções no ciclo">108</div>
+        <nav class="nav-pill" aria-label="Abas do módulo">
+          <button data-nav="visao">Visão Geral</button>
+          <button data-nav="base">Meta Base</button>
+          <button class="active" data-nav="inspecoes">Inspeções</button>
+          <button data-nav="campo">Meta Campo</button>
+          <button data-nav="supervisores">Supervisores</button>
+          <button data-nav="relatorio">Relatório</button>
+        </nav>
+      </div>
 
-    <div class="session-box">
-      <select id="ufSelect" aria-label="Estado do usuário" style="padding:6px 10px;border-radius:999px;border:1px solid var(--border-subtle);background:var(--bg-surface-strong);color:var(--text-primary);font-weight:700">
-        <option value="PA" selected>UF: PA (Belém / Ananindeua)</option>
-        <option value="MA">UF: MA (São Luís)</option>
-        <option value="AP">UF: AP (Macapá)</option>
-        <option value="TO">UF: TO (Palmas)</option>
+      <div class="top-actions">
+        <button class="icon-btn" title="Exportar resumo" onclick="window.print()">🖨</button>
+        <button class="icon-btn" title="Atualizar dados" id="refreshBtn">↻</button>
+        <button class="icon-btn" title="Alertas de metas">🔔</button>
+        <div class="avatar-top" title="Rodrigo Lopes • Analista">RL</div>
+      </div>
+    </header>
+
+    <!-- HEADER DA PÁGINA -->
+    <section class="page-header">
+      <div class="page-header-left">
+        <button class="back-btn" title="Voltar ao Portal ELLCA">←</button>
+        <div>
+          <h1 class="page-title">Inspeção de Base e Campo</h1>
+          <p class="page-desc">Acompanhamento de metas mensais de inspeções em caminhões por supervisor (PA — ciclo ilustrativo).</p>
+        </div>
+      </div>
+      <div class="page-header-right">
+        <button class="icon-btn" title="Limpar filtros" id="clearFiltersBtn">↺</button>
+        <button class="btn-primary" id="openModalBtn">+ Registrar inspeção</button>
+      </div>
+    </section>
+
+    <!-- 4 KPI CARDS (FIEL AO FINNOVA) -->
+    <section class="kpi-grid">
+      <!-- Card 1 -->
+      <article class="kpi-card">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-label">Pendentes no Ciclo (Base + Campo)</span>
+            <span class="kpi-icon red">!</span>
+          </div>
+          <div class="kpi-value" id="kpiPendentes">24 <span>caminhões</span></div>
+          <div class="kpi-delta down" id="kpiPendentesDelta">↓ 12% em relação ao mês passado</div>
+        </div>
+        <div class="truck-banner">
+          <div class="truck-meta">
+            <strong>Frota Monitorada</strong>
+            Cesto simples, duplo e guindauto
+          </div>
+          <span style="font-size:26px" aria-hidden="true">🚛</span>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="kpi-card">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-label">Meta Total (Base + Campo)</span>
+            <span class="kpi-icon violet">📅</span>
+          </div>
+          <div class="kpi-value" id="kpiMetaTotal">132 <span>inspeções</span></div>
+          <div class="kpi-delta up" id="kpiMetaDelta">↑ 81,8% da meta já atingida</div>
+        </div>
+        <div class="mini-bars" id="miniBarsChart"></div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="kpi-card">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-label">Atingimento Médio (Geral)</span>
+            <span class="kpi-icon cyan">◔</span>
+          </div>
+          <div class="kpi-value" id="kpiAtingimento">81,8 <span>%</span></div>
+          <div class="kpi-delta info" id="kpiAtingimentoSub">Base: 86% • Campo: 77%</div>
+        </div>
+        <svg class="spark-wrap" viewBox="0 0 240 70" id="sparkChart" aria-label="Evolução semanal de inspeções"></svg>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="kpi-card">
+        <div>
+          <div class="kpi-head">
+            <span class="kpi-label">Inspeções Realizadas</span>
+            <span class="kpi-icon green">✓</span>
+          </div>
+          <div class="kpi-value" id="kpiRealizadas">108 <span>feitas</span></div>
+          <div class="kpi-delta up">Meta do mês em andamento</div>
+        </div>
+        <div class="status-stack">
+          <div class="mini-tile">
+            <small>Base</small>
+            <strong id="tileBase">57</strong>
+            <small style="color:var(--muted)">de <span id="tileBaseMeta">66</span></small>
+          </div>
+          <div class="mini-tile active-tile">
+            <small>Total</small>
+            <strong id="tileTotal">108</strong>
+            <small>de <span id="tileTotalMeta">132</span></small>
+          </div>
+          <div class="mini-tile">
+            <small>Campo</small>
+            <strong id="tileCampo">51</strong>
+            <small style="color:var(--muted)">de <span id="tileCampoMeta">66</span></small>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filter-bar">
+      <div class="filter-label">Filtros ativos <span class="filter-count" id="activeFilterCount">2</span></div>
+      <select class="filter-select" id="filterSupervisor">
+        <option value="ALL">Todos os supervisores</option>
       </select>
-      <span class="pill-uf" id="ufBadge">Destaque: PA</span>
-      <button class="nav-btn" id="themeToggle">Shell Dark/Light</button>
-    </div>
-  </header>
+      <select class="filter-select" id="filterStatus">
+        <option value="ALL">Todos os status</option>
+        <option value="ATENDIDA">Meta Atingida</option>
+        <option value="ANDAMENTO">Em Andamento</option>
+        <option value="PENDENTE">Abaixo da Meta</option>
+      </select>
+      <select class="filter-select" id="filterBase">
+        <option value="ALL">Todas as bases (PA)</option>
+        <option value="Ananindeua">Ananindeua (PA)</option>
+        <option value="Belém">Belém (PA)</option>
+        <option value="Marituba">Marituba (PA)</option>
+        <option value="Castanhal">Castanhal (PA)</option>
+      </select>
+      <select class="filter-select" id="filterMes">
+        <option value="Dezembro 2026" selected>Dezembro 2026</option>
+        <option value="Novembro 2026">Novembro 2026</option>
+        <option value="Outubro 2026">Outubro 2026</option>
+      </select>
+      <input type="text" class="filter-input" id="filterSearch" placeholder="Buscar supervisor ou placa..." />
+    </section>
 
-  <!-- 1. INSPEÇÃO & FATURAMENTO (Finnova) -->
-  <section class="view active" id="view-inspecao">
-    <div class="shell-finnova">
-      <div class="finnova-topbar">
+    <!-- PAINEL INFERIOR ESCURO (MESTRE-DETALHE) -->
+    <section class="dark-board">
+      <div class="board-top-tabs">
+        <div class="board-tabs-wrap">
+          <button class="board-tab" data-tab="ALL">Todos <span class="tab-num" id="tabCountAll">6</span></button>
+          <button class="board-tab" data-tab="ATENDIDA">Atingiram <span class="tab-num" id="tabCountOk">2</span></button>
+          <button class="board-tab active" data-tab="PENDENTE">Pendentes <span class="tab-num" id="tabCountPend">4</span></button>
+        </div>
+      </div>
+
+      <div class="board-grid">
+        <!-- LISTA DE SUPERVISORES -->
         <div>
-          <div class="section-title">Inspeção de Campo, Base & Faturamento</div>
-          <div class="muted">Acompanhamento de medições, pendências SMS e faturamento (dados inferidos)</div>
-        </div>
-        <div class="finnova-pills">
-          <span class="finnova-pill">Visão Geral</span>
-          <span class="finnova-pill active">Medições</span>
-          <span class="finnova-pill">SMS / Campo</span>
-          <span class="finnova-pill">Faturas</span>
-        </div>
-      </div>
-
-      <div class="grid-4">
-        <div class="card">
-          <div class="kpi-label">Pendências SMS / OS</div>
-          <div class="kpi-val">R$ 24.850</div>
-          <div class="kpi-delta">▲ 12,5% vs. ciclo anterior</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Previsto Próximo Ciclo</div>
-          <div class="kpi-val">R$ 142.560</div>
-          <div class="mini-bars">
-            <span style="height:35%"></span><span style="height:52%"></span><span style="height:48%"></span>
-            <span style="height:70%"></span><span style="height:82%"></span><span style="height:100%"></span>
+          <div class="list-title">
+            <span id="listHeading">Supervisores com meta pendente</span>
+            <span style="font-size:11px;color:#9f9dc0">Clique para detalhar</span>
           </div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Tempo Médio Fechamento</div>
-          <div class="kpi-val">16 dias</div>
-          <div class="kpi-delta">▼ 2 dias vs. ciclo anterior</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Liberado p/ Faturamento</div>
-          <div class="kpi-val">R$ 186.540</div>
-          <div class="kpi-delta">Base <span class="uf-text">PA</span> • Conferido</div>
-        </div>
-      </div>
-
-      <div class="master-detail">
-        <div class="finnova-dark-list">
-          <div class="section-head">
-            <div class="section-title">Lotes Pendentes</div>
-            <span class="chip">3 ativos</span>
-          </div>
-          <div class="item-row selected" data-lote="1001">
-            <div><strong>#MED-1001</strong><div class="muted" style="color:#cbd5e1">Ananindeua • Rede & Poda</div></div>
-            <strong>R$ 68.750</strong>
-          </div>
-          <div class="item-row" data-lote="1002">
-            <div><strong>#MED-1002</strong><div class="muted" style="color:#cbd5e1">Belém • Inspeção SMS</div></div>
-            <strong>R$ 21.480</strong>
-          </div>
-          <div class="item-row" data-lote="1003">
-            <div><strong>#MED-1003</strong><div class="muted" style="color:#cbd5e1">Marituba • Linha Viva</div></div>
-            <strong>R$ 47.980</strong>
-          </div>
+          <div class="sup-list" id="supList"></div>
         </div>
 
-        <div class="finnova-detail">
-          <div class="section-head">
+        <!-- DETALHE DO SUPERVISOR (PAINEL VIOLETA) -->
+        <div class="detail-panel" id="detailPanel">
+          <div class="detail-top">
             <div>
-              <div class="muted" style="color:#e0e7ff">Detalhes do Lote</div>
-              <div class="section-title" id="loteTitulo">#MED-1001 • Base Ananindeua (PA)</div>
+              <div class="detail-eyebrow">Resumo da Meta do Supervisor</div>
+              <div class="detail-code">
+                <span id="detCodigo">#SUP-01</span>
+                <span class="detail-badge" id="detStatus">Em Andamento</span>
+              </div>
             </div>
-            <span class="chip" id="loteStatus">Aguardando Aprovação</span>
+            <div>
+              <div class="detail-eyebrow">Base / Região</div>
+              <div style="font-size:16px;font-weight:800" id="detBase">Ananindeua • PA</div>
+            </div>
+            <div class="detail-person">
+              <div style="text-align:right">
+                <div style="font-size:14px;font-weight:800" id="detNome">Marcos Oliveira</div>
+                <div style="font-size:11px;color:#e5e2ff" id="detCargo">Supervisor • Linha Viva</div>
+              </div>
+              <div class="sup-avatar" id="detAvatar" style="width:44px;height:44px;font-size:15px">MO</div>
+            </div>
           </div>
-          <div class="finnova-subcards">
-            <div class="finnova-subcard"><div class="muted" style="color:#e0e7ff">Equipe Campo</div><div style="font-size:1.2rem;font-weight:800">R$ 15.990</div></div>
-            <div class="finnova-subcard"><div class="muted" style="color:#e0e7ff">Cesto / Guindauto</div><div style="font-size:1.2rem;font-weight:800">R$ 21.250</div></div>
-            <div class="finnova-subcard"><div class="muted" style="color:#e0e7ff">SMS & Auditoria</div><div style="font-size:1.2rem;font-weight:800">R$ 10.740</div></div>
+
+          <!-- 4 CARDS INTERNOS (BASE / CAMPO / PLACAS / + ADICIONAR) -->
+          <div class="detail-cards">
+            <div class="d-card">
+              <div class="d-card-head"><span>Meta de Base</span><span>↗</span></div>
+              <div>
+                <div class="d-card-val" id="detBaseVal">10 / 12</div>
+                <div class="d-card-sub" id="detBaseSub">83% • Faltam 2 caminhões</div>
+                <div class="d-bar"><span id="detBaseBar" style="width:83%"></span></div>
+              </div>
+            </div>
+            <div class="d-card">
+              <div class="d-card-head"><span>Meta de Campo</span><span>↗</span></div>
+              <div>
+                <div class="d-card-val" id="detCampoVal">8 / 12</div>
+                <div class="d-card-sub" id="detCampoSub">67% • Faltam 4 caminhões</div>
+                <div class="d-bar"><span id="detCampoBar" style="width:67%"></span></div>
+              </div>
+            </div>
+            <div class="d-card">
+              <div class="d-card-head"><span>Últimos Caminhões</span><span>🚛</span></div>
+              <div>
+                <div class="d-card-val" style="font-size:17px" id="detPlaca">QVP-4A21</div>
+                <div class="d-card-sub" id="detPlacaSub">Cesto Duplo • Base PA</div>
+              </div>
+            </div>
+            <button class="d-card d-card-add" id="quickAddBtn">
+              <span style="font-size:24px;line-height:1">+</span>
+              <span>Registrar inspeção<br />para este supervisor</span>
+            </button>
           </div>
-          <div class="section-head" style="margin-bottom:0">
-            <span>Subtotal: <strong>R$ 47.980</strong></span>
-            <span class="chip">Exportar Conferência</span>
+
+          <div class="detail-footer">
+            <div class="footer-stats">
+              <div class="f-stat"><small>Realizadas</small><strong id="detRealizadas">18</strong></div>
+              <div class="f-stat"><small>Meta Total</small><strong id="detMetaTotal">24</strong></div>
+              <div class="f-stat"><small>Pendentes</small><strong id="detPendentes">6</strong></div>
+            </div>
+            <div class="footer-actions">
+              <button class="btn-ghost-light" title="Copiar resumo do supervisor" id="copyBtn">📋</button>
+              <button class="btn-ghost-light" title="Imprimir" onclick="window.print()">🖨</button>
+              <button class="btn-white" id="openQuickBtn">Lançar agora</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <!-- 2. ESTRUTURA & FROTA (Dropify) -->
-  <section class="view" id="view-estrutura">
-    <div class="shell-dropify">
-      <div class="dropify-frame">
-        <aside class="dropify-side">
+  <!-- MODAL PARA REGISTRAR INSPEÇÃO -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h3>Registrar Inspeção de Caminhão</h3>
+      <p>Adicione uma nova inspeção de Base ou de Campo e as metas serão recalculadas na hora.</p>
+      <div class="form-grid">
+        <div>
+          <label for="mSupervisor">Supervisor</label>
+          <select id="mSupervisor"></select>
+        </div>
+        <div class="form-row">
           <div>
-            <div class="section-title" style="margin-bottom:14px">ELLCA Frota</div>
-            <div class="dropify-nav-item">Visão Geral</div>
-            <div class="dropify-nav-item active">Estrutura & OS</div>
-            <div class="dropify-nav-item">Equipamentos</div>
-            <div class="dropify-nav-item">Mapa Operacional</div>
+            <label for="mTipo">Tipo de Inspeção</label>
+            <select id="mTipo">
+              <option value="base">Base (Garagem)</option>
+              <option value="campo">Campo (Operação)</option>
+            </select>
           </div>
-          <div class="card" style="padding:12px">
-            <div class="kpi-label">Base Ativa</div>
-            <strong class="uf-text">PA</strong> • <span class="muted">Sem filtro de ano</span>
-          </div>
-        </aside>
-
-        <div>
-          <div class="grid-3">
-            <div class="card"><div class="kpi-label">OS no Ciclo</div><div class="kpi-val">132</div><div class="mini-bars"><span style="height:40%"></span><span style="height:60%"></span><span style="height:55%"></span><span style="height:80%"></span><span style="height:100%"></span></div></div>
-            <div class="card"><div class="kpi-label">Frota Operacional</div><div class="kpi-val">53 un.</div><div class="muted">Cesto, guindauto e apoio</div></div>
-            <div class="card"><div class="kpi-label">Raio Médio</div><div class="kpi-val">87 km</div><div class="muted">Eixo regional <span class="uf-text">PA</span></div></div>
-          </div>
-
-          <div class="grid-12">
-            <div class="card col-7">
-              <div class="section-head">
-                <div class="section-title">Mapa — Destaque: <span class="uf-text">PA</span></div>
-                <span class="chip" style="color:#4338ca;background:#ede9fe">Estado do Usuário</span>
-              </div>
-              <svg viewBox="0 0 520 240" width="100%" role="img" aria-label="Mapa destacando o estado do usuário">
-                <polygon class="other-uf" points="65,38 168,30 186,105 95,126" />
-                <polygon class="pa-region" id="ufPolygon" points="168,30 315,28 334,116 276,182 196,170 186,105" />
-                <polygon class="other-uf" points="315,28 425,52 412,135 334,116" />
-                <polygon class="other-uf" points="196,170 276,182 308,232 186,235" />
-                <path class="route-line" d="M 248,94 L 234,84" />
-                <circle cx="234" cy="84" r="5" fill="#7e67e6" />
-                <circle cx="248" cy="94" r="5" fill="#f97316" />
-                <text x="208" y="74" fill="#1f1d2e" font-size="11" font-weight="700">Belém</text>
-                <text x="255" y="104" fill="#1f1d2e" font-size="10">Ananindeua</text>
-                <text x="225" y="142" fill="#ffffff" font-size="15" font-weight="800" id="ufMapLabel">PARÁ (PA)</text>
-              </svg>
-            </div>
-            <div class="card col-5">
-              <div class="section-title">Disponibilidade</div>
-              <div class="kpi-val" style="margin-top:8px">94,3%</div>
-              <div class="progress-track"><div class="progress-fill" style="width:94.3%;background:var(--m2-accent)"></div></div>
-              <div style="margin-top:14px" class="muted">
-                • Cesto Simples / Duplo: 24<br />
-                • Guindauto: 11<br />
-                • Apoio / Motos: 18
-              </div>
-            </div>
+          <div>
+            <label for="mPlaca">Placa do Caminhão</label>
+            <input type="text" id="mPlaca" placeholder="Ex.: QVP-4A21" maxlength="8" />
           </div>
         </div>
+        <div>
+          <label for="mEquip">Equipamento / Modelo</label>
+          <input type="text" id="mEquip" placeholder="Ex.: Cesto Duplo, Guindauto" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="icon-btn" style="width:auto;padding:0 16px;border-radius:999px" id="closeModalBtn">Cancelar</button>
+        <button class="btn-primary" id="saveInspBtn">Salvar inspeção</button>
       </div>
     </div>
-  </section>
-
-  <!-- 3. ALMOXARIFADO EPI/EPC (PickShipHub) -->
-  <section class="view" id="view-epi">
-    <div class="shell-pickship">
-      <aside class="pickship-side">
-        <div>
-          <div class="section-title" style="color:#fff;margin-bottom:14px">ELLCA Estoque</div>
-          <div class="pickship-item active">Dashboard</div>
-          <div class="pickship-item">Requisições EPI</div>
-          <div class="pickship-item">EPC Linha Viva</div>
-          <div class="pickship-item">Bases & Transferências</div>
-        </div>
-        <div class="muted" style="color:#94a3b8">SESMT • Almoxarifado <span class="uf-text">PA</span></div>
-      </aside>
-
-      <div class="pickship-main">
-        <div class="grid-4">
-          <div class="card"><div class="kpi-label">REQUISIÇÕES</div><div class="kpi-val">12.842</div><div class="muted" style="color:#16a34a">▲ 16,6%</div></div>
-          <div class="card"><div class="kpi-label">ENTREGUES</div><div class="kpi-val">11.275</div><div class="muted" style="color:#16a34a">▲ 17,3%</div></div>
-          <div class="card"><div class="kpi-label">NO PRAZO</div><div class="kpi-val">96,4%</div><div class="muted">SLA SESMT</div></div>
-          <div class="card"><div class="kpi-label">VALOR ESTOQUE</div><div class="kpi-val">R$ 248.750</div><div class="muted">Base <span class="uf-text">PA</span></div></div>
-        </div>
-
-        <div class="grid-12">
-          <div class="card col-8">
-            <div class="section-title" style="margin-bottom:12px">Cobertura por Família (EPI / EPC)</div>
-            <div style="display:grid;gap:12px">
-              <div><div class="section-head"><span>Vestimenta NR10 / Arco</span><strong>8.210 un.</strong></div><div class="progress-track"><div class="progress-fill" style="width:86%;background:var(--m3-accent)"></div></div></div>
-              <div><div class="section-head"><span>Luvas Isolantes Classe 2/3</span><strong>6.980 un.</strong></div><div class="progress-track"><div class="progress-fill" style="width:74%;background:var(--m3-accent-2)"></div></div></div>
-              <div><div class="section-head"><span>Aterramento Temporário</span><strong>4.560 un.</strong></div><div class="progress-track"><div class="progress-fill" style="width:58%;background:var(--m3-sidebar)"></div></div></div>
-            </div>
-          </div>
-          <div class="card card-navy col-4">
-            <div class="section-title" style="margin-bottom:10px">Resumo Base <span class="uf-text">PA</span></div>
-            <div class="muted" style="color:#cbd5e1">Capacidade Ocupada</div>
-            <div class="kpi-val" style="margin:6px 0">78%</div>
-            <div class="progress-track"><div class="progress-fill" style="width:78%;background:var(--m3-accent)"></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. FINANCEIRO (Personal Finance — 3 temas originais) -->
-  <section class="view" id="view-financeiro">
-    <div class="shell-finance" id="financeShell" data-fin-mode="dark">
-      <div class="section-head">
-        <div>
-          <div class="section-title">Controle Financeiro & Fluxo</div>
-          <div class="muted">Três variações inspiradas na referência (Escuro, Híbrido e Claro)</div>
-        </div>
-        <div class="nav-tabs">
-          <button class="nav-btn active" data-fin="dark">Escuro</button>
-          <button class="nav-btn" data-fin="hybrid">Híbrido</button>
-          <button class="nav-btn" data-fin="light">Claro</button>
-        </div>
-      </div>
-
-      <div class="grid-4">
-        <div class="card"><div class="kpi-label">Saldo Consolidado</div><div class="kpi-val">R$ 21.020</div><div class="muted">Meta 93%</div></div>
-        <div class="card"><div class="kpi-label">Entradas (Mês)</div><div class="kpi-val">R$ 105.080</div><div class="mini-bars"><span style="height:55%"></span><span style="height:75%"></span><span style="height:68%"></span><span style="height:92%"></span><span style="height:100%"></span></div></div>
-        <div class="card"><div class="kpi-label">Custos Operacionais</div><div class="kpi-val">R$ 94.420</div><div class="muted">Frota, SMS e EPI</div></div>
-        <div class="card"><div class="kpi-label">Reserva / Metas</div><div class="kpi-val">R$ 116.000</div><div class="muted">Projeção 2026–2028</div></div>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <div class="section-title">Composição Mensal</div>
-          <div class="mini-bars" style="height:105px"><span style="height:88%"></span><span style="height:62%"></span><span style="height:76%"></span><span style="height:54%"></span><span style="height:84%"></span><span style="height:95%"></span></div>
-        </div>
-        <div class="card">
-          <div class="section-title">Centros de Custo</div>
-          <div style="margin-top:10px" class="muted">• Frota & Combustível: 38%<br />• Pessoal & Encargos: 34%<br />• SMS / EPI / EPC: 18%<br />• Administrativo: 10%</div>
-        </div>
-        <div class="card">
-          <div class="section-title">Comparativo Anual</div>
-          <div class="kpi-val" style="margin-top:10px;color:var(--m4-cyan)">+11,4%</div>
-          <div class="muted">Margem operacional inferida</div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <script>
-    // Navegação entre módulos
-    document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(`view-${btn.dataset.view}`).classList.add("active");
-      });
-    });
+    // Dados ilustrativos (pronto para conectar ao Google Sheets / Apps Script depois)
+    const supervisors = [
+      { id: "SUP-01", nome: "Marcos Oliveira", cargo: "Supervisor • Linha Viva", base: "Ananindeua", baseMeta: 12, baseFeitas: 10, campoMeta: 12, campoFeitas: 8, ultimaPlaca: "QVP-4A21", equipamento: "Cesto Duplo • Base PA" },
+      { id: "SUP-02", nome: "Rafael Mendes", cargo: "Supervisor • Poda & Rede", base: "Belém", baseMeta: 10, baseFeitas: 10, campoMeta: 10, campoFeitas: 10, ultimaPlaca: "OTB-8C12", equipamento: "Guindauto • Campo PA" },
+      { id: "SUP-03", nome: "André Souza", cargo: "Supervisor • Emergência", base: "Marituba", baseMeta: 12, baseFeitas: 9, campoMeta: 12, campoFeitas: 7, ultimaPlaca: "QVO-2D55", equipamento: "Cesto Simples • Campo PA" },
+      { id: "SUP-04", nome: "Lucas Ferreira", cargo: "Supervisor • Manutenção", base: "Castanhal", baseMeta: 10, baseFeitas: 8, campoMeta: 10, campoFeitas: 6, ultimaPlaca: "NSH-9E30", equipamento: "Cesto Duplo • Base PA" },
+      { id: "SUP-05", nome: "Diego Santos", cargo: "Supervisor • Construção", base: "Ananindeua", baseMeta: 10, baseFeitas: 10, campoMeta: 10, campoFeitas: 10, ultimaPlaca: "QWL-1F88", equipamento: "Guindauto • Campo PA" },
+      { id: "SUP-06", nome: "Thiago Costa", cargo: "Supervisor • Inspeção", base: "Belém", baseMeta: 12, baseFeitas: 10, campoMeta: 12, campoFeitas: 10, ultimaPlaca: "QVY-7B40", equipamento: "Cesto Simples • Base PA" }
+    ];
 
-    // Tema externo do portal
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      const html = document.documentElement;
-      html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-    });
-
-    // Destaque dinâmico da UF do usuário logado
-    const ufLabels = { PA: "PARÁ (PA)", MA: "MARANHÃO (MA)", AP: "AMAPÁ (AP)", TO: "TOCANTINS (TO)" };
-    document.getElementById("ufSelect").addEventListener("change", (e) => {
-      const uf = e.target.value;
-      document.getElementById("ufBadge").textContent = `Destaque: ${uf}`;
-      document.getElementById("ufMapLabel").textContent = ufLabels[uf] || uf;
-      document.querySelectorAll(".uf-text").forEach((el) => (el.textContent = uf));
-    });
-
-    // Mestre-detalhe módulo 1
-    const lotes = {
-      "1001": { titulo: "#MED-1001 • Base Ananindeua (PA)", status: "Aguardando Aprovação" },
-      "1002": { titulo: "#MED-1002 • Base Belém (PA)", status: "Validado SMS" },
-      "1003": { titulo: "#MED-1003 • Base Marituba (PA)", status: "Em Conferência" }
+    let state = {
+      selectedId: "SUP-01",
+      boardTab: "PENDENTE",
+      filterSup: "ALL",
+      filterStatus: "ALL",
+      filterBase: "ALL",
+      search: ""
     };
-    document.querySelectorAll(".item-row[data-lote]").forEach((row) => {
-      row.addEventListener("click", () => {
-        document.querySelectorAll(".item-row").forEach((r) => r.classList.remove("selected"));
-        row.classList.add("selected");
-        const info = lotes[row.dataset.lote];
-        document.getElementById("loteTitulo").textContent = info.titulo;
-        document.getElementById("loteStatus").textContent = info.status;
+
+    const initials = (name) => name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
+
+    function getStatus(sup) {
+      const total = sup.baseFeitas + sup.campoFeitas;
+      const meta = sup.baseMeta + sup.campoMeta;
+      const pct = meta ? (total / meta) * 100 : 0;
+      if (pct >= 100) return { code: "ATENDIDA", label: "Meta Atingida", chip: "chip-ok", pct };
+      if (pct >= 75) return { code: "ANDAMENTO", label: "Em Andamento", chip: "chip-warn", pct };
+      return { code: "PENDENTE", label: "Abaixo da Meta", chip: "chip-bad", pct };
+    }
+
+    function getFiltered() {
+      return supervisors.filter((s) => {
+        const st = getStatus(s);
+        if (state.filterSup !== "ALL" && s.id !== state.filterSup) return false;
+        if (state.filterBase !== "ALL" && s.base !== state.filterBase) return false;
+        if (state.filterStatus !== "ALL" && st.code !== state.filterStatus) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          const hit = s.nome.toLowerCase().includes(q) || s.ultimaPlaca.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+          if (!hit) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderKPIs(list) {
+      const baseFeitas = list.reduce((a, s) => a + s.baseFeitas, 0);
+      const baseMeta = list.reduce((a, s) => a + s.baseMeta, 0);
+      const campoFeitas = list.reduce((a, s) => a + s.campoFeitas, 0);
+      const campoMeta = list.reduce((a, s) => a + s.campoMeta, 0);
+      const totalFeitas = baseFeitas + campoFeitas;
+      const totalMeta = baseMeta + campoMeta;
+      const pendentes = Math.max(0, totalMeta - totalFeitas);
+      const pct = totalMeta ? (totalFeitas / totalMeta) * 100 : 0;
+      const pctBase = baseMeta ? (baseFeitas / baseMeta) * 100 : 0;
+      const pctCampo = campoMeta ? (campoFeitas / campoMeta) * 100 : 0;
+
+      document.getElementById("totalTrucksBadge").textContent = totalFeitas;
+      document.getElementById("kpiPendentes").innerHTML = `${pendentes} <span>caminhões</span>`;
+      document.getElementById("kpiMetaTotal").innerHTML = `${totalMeta} <span>inspeções</span>`;
+      document.getElementById("kpiMetaDelta").textContent = `↑ ${pct.toFixed(1).replace(".", ",")}% da meta atingida`;
+      document.getElementById("kpiAtingimento").innerHTML = `${pct.toFixed(1).replace(".", ",")} <span>%</span>`;
+      document.getElementById("kpiAtingimentoSub").textContent = `Base: ${Math.round(pctBase)}% • Campo: ${Math.round(pctCampo)}%`;
+      document.getElementById("kpiRealizadas").innerHTML = `${totalFeitas} <span>feitas</span>`;
+      document.getElementById("tileBase").textContent = baseFeitas;
+      document.getElementById("tileBaseMeta").textContent = baseMeta;
+      document.getElementById("tileTotal").textContent = totalFeitas;
+      document.getElementById("tileTotalMeta").textContent = totalMeta;
+      document.getElementById("tileCampo").textContent = campoFeitas;
+      document.getElementById("tileCampoMeta").textContent = campoMeta;
+
+      // Mini barras por supervisor
+      const bars = document.getElementById("miniBarsChart");
+      bars.innerHTML = supervisors.map((s, idx) => {
+        const st = getStatus(s);
+        const h = Math.max(18, Math.round(st.pct));
+        const muted = st.pct < 80 ? "muted-bar" : "";
+        return `<div class="bar-col" title="${s.nome}: ${Math.round(st.pct)}%">
+          <div class="bar-fill ${muted}" style="height:${h}%"></div>
+          <span class="bar-lbl">${s.nome.split(" ")[0].slice(0, 3)}</span>
+        </div>`;
+      }).join("");
+
+      // Mini linha de evolução semanal (SVG)
+      const pts = [18, 32, 46, 55, 72, 88, Math.max(40, totalFeitas)];
+      const maxP = Math.max(...pts, 100);
+      const coords = pts.map((v, i) => [10 + i * 36.5, 62 - (v / maxP) * 50]);
+      const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+      const dots = coords.map((c) => `<circle cx="${c[0]}" cy="${c[1]}" r="3.6" fill="#fff" stroke="#5e4df5" stroke-width="2.2" />`).join("");
+      document.getElementById("sparkChart").innerHTML = `<path d="${d}" fill="none" stroke="#5e4df5" stroke-width="2.4" stroke-linecap="round"/>${dots}`;
+    }
+
+    function renderBoard(filtered) {
+      const countAll = filtered.length;
+      const countOk = filtered.filter((s) => getStatus(s).code === "ATENDIDA").length;
+      const countPend = filtered.filter((s) => getStatus(s).code !== "ATENDIDA").length;
+      document.getElementById("tabCountAll").textContent = countAll;
+      document.getElementById("tabCountOk").textContent = countOk;
+      document.getElementById("tabCountPend").textContent = countPend;
+
+      const boardItems = filtered.filter((s) => {
+        const code = getStatus(s).code;
+        if (state.boardTab === "ATENDIDA") return code === "ATENDIDA";
+        if (state.boardTab === "PENDENTE") return code !== "ATENDIDA";
+        return true;
+      });
+
+      const headingMap = {
+        ALL: "Todos os supervisores",
+        ATENDIDA: "Supervisores que bateram a meta",
+        PENDENTE: "Supervisores com meta pendente"
+      };
+      document.getElementById("listHeading").textContent = headingMap[state.boardTab];
+
+      if (!boardItems.some((s) => s.id === state.selectedId) && boardItems.length) {
+        state.selectedId = boardItems[0].id;
+      }
+
+      const listEl = document.getElementById("supList");
+      if (!boardItems.length) {
+        listEl.innerHTML = `<div style="padding:18px;text-align:center;color:#a7a5c6;font-size:13px">Nenhum supervisor encontrado para os filtros selecionados.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = boardItems.map((s) => {
+        const st = getStatus(s);
+        const total = s.baseFeitas + s.campoFeitas;
+        const meta = s.baseMeta + s.campoMeta;
+        const isSel = s.id === state.selectedId ? "active" : "";
+        return `<div class="sup-row ${isSel}" data-id="${s.id}">
+          <div class="sup-avatar">${initials(s.nome)}</div>
+          <div>
+            <div class="sup-name">#${s.id} • ${s.nome}</div>
+            <div class="sup-sub">${s.base} • ${total}/${meta} caminhões</div>
+          </div>
+          <span class="status-chip ${st.chip}">${st.label}</span>
+          <div class="sup-pct">${Math.round(st.pct)}%</div>
+        </div>`;
+      }).join("");
+
+      listEl.querySelectorAll(".sup-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          state.selectedId = row.dataset.id;
+          render();
+        });
+      });
+    }
+
+    function renderDetail() {
+      const s = supervisors.find((x) => x.id === state.selectedId) || supervisors[0];
+      const st = getStatus(s);
+      const bPct = Math.round((s.baseFeitas / s.baseMeta) * 100);
+      const cPct = Math.round((s.campoFeitas / s.campoMeta) * 100);
+      const bFaltam = Math.max(0, s.baseMeta - s.baseFeitas);
+      const cFaltam = Math.max(0, s.campoMeta - s.campoFeitas);
+      const total = s.baseFeitas + s.campoFeitas;
+      const meta = s.baseMeta + s.campoMeta;
+
+      document.getElementById("detCodigo").textContent = `#${s.id}`;
+      document.getElementById("detStatus").textContent = st.label;
+      document.getElementById("detBase").textContent = `${s.base} • PA`;
+      document.getElementById("detNome").textContent = s.nome;
+      document.getElementById("detCargo").textContent = s.cargo;
+      document.getElementById("detAvatar").textContent = initials(s.nome);
+
+      document.getElementById("detBaseVal").textContent = `${s.baseFeitas} / ${s.baseMeta}`;
+      document.getElementById("detBaseSub").textContent = bFaltam ? `${bPct}% • Faltam ${bFaltam} caminhões` : "100% • Meta concluída!";
+      document.getElementById("detBaseBar").style.width = `${Math.min(100, bPct)}%`;
+
+      document.getElementById("detCampoVal").textContent = `${s.campoFeitas} / ${s.campoMeta}`;
+      document.getElementById("detCampoSub").textContent = cFaltam ? `${cPct}% • Faltam ${cFaltam} caminhões` : "100% • Meta concluída!";
+      document.getElementById("detCampoBar").style.width = `${Math.min(100, cPct)}%`;
+
+      document.getElementById("detPlaca").textContent = s.ultimaPlaca;
+      document.getElementById("detPlacaSub").textContent = s.equipamento;
+      document.getElementById("detRealizadas").textContent = total;
+      document.getElementById("detMetaTotal").textContent = meta;
+      document.getElementById("detPendentes").textContent = Math.max(0, meta - total);
+    }
+
+    function updateFilterCount() {
+      let c = 1; // mês selecionado
+      if (state.filterSup !== "ALL") c++;
+      if (state.filterStatus !== "ALL") c++;
+      if (state.filterBase !== "ALL") c++;
+      if (state.search) c++;
+      document.getElementById("activeFilterCount").textContent = c;
+    }
+
+    function render() {
+      const filtered = getFiltered();
+      updateFilterCount();
+      renderKPIs(filtered);
+      renderBoard(filtered);
+      renderDetail();
+    }
+
+    // Popula selects de supervisor
+    const supSel = document.getElementById("filterSupervisor");
+    const mSupSel = document.getElementById("mSupervisor");
+    supervisors.forEach((s) => {
+      supSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome} (${s.base})</option>`);
+      mSupSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome} — ${s.base}</option>`);
+    });
+
+    // Listeners
+    document.querySelectorAll(".nav-pill button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
       });
     });
 
-    // 3 variações do módulo Financeiro
-    const finShell = document.getElementById("financeShell");
-    document.querySelectorAll("[data-fin]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-fin]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        finShell.dataset.finMode = btn.dataset.fin;
+    document.querySelectorAll(".board-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".board-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.boardTab = tab.dataset.tab;
+        render();
       });
     });
+
+    supSel.addEventListener("change", (e) => { state.filterSup = e.target.value; render(); });
+    document.getElementById("filterStatus").addEventListener("change", (e) => { state.filterStatus = e.target.value; render(); });
+    document.getElementById("filterBase").addEventListener("change", (e) => { state.filterBase = e.target.value; render(); });
+    document.getElementById("filterSearch").addEventListener("input", (e) => { state.search = e.target.value.trim(); render(); });
+
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      state = { selectedId: "SUP-01", boardTab: "PENDENTE", filterSup: "ALL", filterStatus: "ALL", filterBase: "ALL", search: "" };
+      supSel.value = "ALL";
+      document.getElementById("filterStatus").value = "ALL";
+      document.getElementById("filterBase").value = "ALL";
+      document.getElementById("filterSearch").value = "";
+      document.querySelectorAll(".board-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "PENDENTE"));
+      render();
+    });
+
+    document.getElementById("refreshBtn").addEventListener("click", render);
+
+    // Modal
+    const backdrop = document.getElementById("modalBackdrop");
+    const openModal = (presetId) => {
+      if (presetId) mSupSel.value = presetId;
+      document.getElementById("mPlaca").value = "";
+      document.getElementById("mEquip").value = "";
+      backdrop.classList.add("open");
+    };
+    document.getElementById("openModalBtn").addEventListener("click", () => openModal(state.selectedId));
+    document.getElementById("quickAddBtn").addEventListener("click", () => openModal(state.selectedId));
+    document.getElementById("openQuickBtn").addEventListener("click", () => openModal(state.selectedId));
+    document.getElementById("closeModalBtn").addEventListener("click", () => backdrop.classList.remove("open"));
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) backdrop.classList.remove("open"); });
+
+    document.getElementById("saveInspBtn").addEventListener("click", () => {
+      const id = mSupSel.value;
+      const tipo = document.getElementById("mTipo").value;
+      const placa = document.getElementById("mPlaca").value.trim().toUpperCase();
+      const equip = document.getElementById("mEquip").value.trim();
+      const sup = supervisors.find((x) => x.id === id);
+      if (sup) {
+        if (tipo === "base") sup.baseFeitas += 1;
+        else sup.campoFeitas += 1;
+        if (placa) sup.ultimaPlaca = placa;
+        if (equip) sup.equipamento = `${equip} • ${tipo === "base" ? "Base" : "Campo"} PA`;
+        state.selectedId = sup.id;
+      }
+      backdrop.classList.remove("open");
+      render();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const s = supervisors.find((x) => x.id === state.selectedId);
+      if (!s) return;
+      const txt = `ELLCA Inspeção | ${s.nome} (${s.base}-PA) | Base: ${s.baseFeitas}/${s.baseMeta} | Campo: ${s.campoFeitas}/${s.campoMeta} | Última placa: ${s.ultimaPlaca}`;
+      navigator.clipboard?.writeText(txt);
+    });
+
+    render();
   </script>
 </body>
 </html>
