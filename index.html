@@ -1711,6 +1711,200 @@
         0 14px 32px rgba(0, 0, 0, 0.55),
         inset 0 1px 0 rgba(255, 255, 255, 1);
     }
+
+    /* ===== TEMA DARK: BLACK PANTHER + AZUL/VIOLETA DO TEMA LIGHT (SEM VERDE) ===== */
+    [data-theme="dark"] {
+      --bg-outer: #05050a;
+      --bg-shell: #0a0914;
+      --bg-card: #111022;
+      --bg-dark: #090812;
+      --bg-dark-row: #141328;
+      --bg-dark-row-hover: #1d1b38;
+      --violet: #5b46ff;
+      --violet-soft: #7f6eff;
+      --violet-pale: rgba(91, 70, 255, 0.18);
+      --violet-grad: linear-gradient(145deg, #6854ff 0%, #4f3cf5 52%, #7563ff 100%);
+      --ink: #f3f2ff;
+      --muted: #9a98b8;
+      --border: rgba(127, 110, 255, 0.22);
+      --shadow-shell: 0 32px 80px rgba(0, 0, 0, 0.88), 0 0 40px rgba(91, 70, 255, 0.10);
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 20px rgba(91, 70, 255, 0.10), inset 0 1px 0 rgba(127, 110, 255, 0.22);
+    }
+
+    body[data-theme="dark"] {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(91, 70, 255, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(79, 60, 245, 0.14) 0%, transparent 42%),
+        linear-gradient(160deg, #040408 0%, #090814 50%, #020205 100%);
+    }
+
+    [data-theme="dark"] .app-shell {
+      background: linear-gradient(180deg, #0c0b18 0%, #070610 100%);
+      border: 1px solid rgba(127, 110, 255, 0.24);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.92),
+        0 0 50px rgba(91, 70, 255, 0.12),
+        inset 0 1px 0 rgba(127, 110, 255, 0.22);
+    }
+
+    [data-theme="dark"] .kpi-card {
+      background: linear-gradient(155deg, #131126 0%, #0b0a17 100%);
+      border: 1px solid rgba(127, 110, 255, 0.24);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.8),
+        0 4px 16px rgba(91, 70, 255, 0.14),
+        inset 0 1px 1px rgba(145, 130, 255, 0.24),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.65);
+    }
+    [data-theme="dark"] .kpi-card:hover {
+      border-color: rgba(145, 130, 255, 0.55);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.88),
+        0 8px 28px rgba(91, 70, 255, 0.3),
+        inset 0 1px 1px rgba(180, 170, 255, 0.35);
+    }
+
+    [data-theme="dark"] .truck-banner {
+      background: linear-gradient(135deg, #15132b 0%, #0d0c1c 100%);
+      border-color: rgba(127, 110, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(145, 130, 255, 0.18);
+    }
+
+    [data-theme="dark"] .mini-tile {
+      background: linear-gradient(145deg, #14122a 0%, #0b0a18 100%);
+      border: 1px solid rgba(127, 110, 255, 0.2);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(145, 130, 255, 0.16);
+    }
+    [data-theme="dark"] .mini-tile.active-tile {
+      background: linear-gradient(145deg, #6854ff 0%, #4d38f5 55%, #3f2cd1 100%);
+      color: #ffffff;
+      border: 1px solid rgba(180, 170, 255, 0.45);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.68),
+        0 0 22px rgba(91, 70, 255, 0.38),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    [data-theme="dark"] .bar-fill {
+      background: linear-gradient(180deg, #9182ff 0%, #5b46ff 60%, #432ee0 100%);
+      box-shadow: 0 6px 18px rgba(91, 70, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    [data-theme="dark"] .bar-fill.muted-bar {
+      background: linear-gradient(180deg, #4f468a 0%, #2b2554 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="dark"] .btn-primary {
+      background: linear-gradient(145deg, #6b57ff 0%, #4e3af5 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(78, 58, 245, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    [data-theme="dark"] .nav-pill {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f0f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.65),
+        0 6px 14px rgba(91, 70, 255, 0.16),
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 0 -3px 8px rgba(21, 20, 39, 0.08);
+    }
+    [data-theme="dark"] .nav-pill button:hover {
+      color: #151427;
+      background: rgba(91, 70, 255, 0.10);
+    }
+    [data-theme="dark"] .nav-pill button.active {
+      background: linear-gradient(145deg, #6854ff 0%, #4f3cf5 60%, #7563ff 100%);
+      color: #ffffff;
+      font-weight: 800;
+      box-shadow:
+        0 8px 18px rgba(79, 60, 245, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 6px rgba(32, 20, 120, 0.35);
+    }
+
+    [data-theme="dark"] .board-tabs-wrap {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f0f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.6),
+        0 4px 12px rgba(91, 70, 255, 0.14),
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(21, 20, 39, 0.06);
+    }
+    [data-theme="dark"] .board-tab.active {
+      background: linear-gradient(145deg, #6854ff 0%, #4f3cf5 60%, #7563ff 100%);
+      color: #ffffff;
+      box-shadow:
+        0 8px 18px rgba(79, 60, 245, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    [data-theme="dark"] .dark-board {
+      background: linear-gradient(155deg, #ffffff 0%, #f3f2fa 100%);
+      color: #151427;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 30px 64px rgba(0, 0, 0, 0.72),
+        0 10px 28px rgba(91, 70, 255, 0.14),
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 0 -4px 12px rgba(21, 20, 39, 0.06);
+    }
+    [data-theme="dark"] .sup-row:hover {
+      background: linear-gradient(145deg, #f8f7fe 0%, #eeecff 100%);
+      border-color: rgba(91, 70, 255, 0.45);
+    }
+    [data-theme="dark"] .sup-avatar {
+      background: linear-gradient(145deg, #eeecff 0%, #dcd7ff 100%);
+      color: #4f3cf5;
+      border: 1px solid rgba(91, 70, 255, 0.35);
+    }
+    [data-theme="dark"] .sup-row.active {
+      background: linear-gradient(145deg, #6854ff 0%, #4f3cf5 55%, #7563ff 100%);
+      border: 1px solid rgba(180, 170, 255, 0.55);
+      box-shadow:
+        0 16px 32px rgba(79, 60, 245, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        inset 0 -4px 10px rgba(32, 20, 120, 0.35);
+    }
+    [data-theme="dark"] .sup-row.active .sup-sub {
+      color: #e8e5ff;
+    }
+    [data-theme="dark"] .sup-row.active .status-chip {
+      background: #ffffff;
+      color: #4f3cf5;
+      border: none;
+    }
+
+    [data-theme="dark"] .detail-panel {
+      background: linear-gradient(145deg, #6854ff 0%, #4f3cf5 52%, #7563ff 100%);
+      color: #ffffff;
+      border: 1px solid rgba(180, 170, 255, 0.38);
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.72),
+        0 0 38px rgba(91, 70, 255, 0.34),
+        inset 0 2px 2px rgba(255, 255, 255, 0.32),
+        inset 0 -8px 22px rgba(32, 20, 120, 0.38);
+    }
+    [data-theme="dark"] .detail-panel .d-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 22px rgba(24, 16, 86, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    [data-theme="dark"] .detail-panel .d-card:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+    [data-theme="dark"] .detail-panel .d-bar > span {
+      background: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
+    }
+    [data-theme="dark"] .detail-panel .btn-white {
+      background: #ffffff;
+      color: #151427;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
   </style>
 </head>
 <body>
@@ -2097,9 +2291,9 @@
       const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
       const areaD = `${d} L${coords[coords.length - 1][0].toFixed(1)},66 L${coords[0][0].toFixed(1)},66 Z`;
       const isDark = document.body.getAttribute("data-theme") === "dark";
-      const sparkColor = isDark ? "#34d399" : "#5e4df5";
-      const gradTop = isDark ? "rgba(16,185,129,0.45)" : "rgba(94,77,245,0.28)";
-      const gradBot = isDark ? "rgba(16,185,129,0.0)" : "rgba(94,77,245,0.0)";
+      const sparkColor = isDark ? "#7f6eff" : "#5e4df5";
+      const gradTop = isDark ? "rgba(91,70,255,0.45)" : "rgba(94,77,245,0.28)";
+      const gradBot = isDark ? "rgba(91,70,255,0.0)" : "rgba(94,77,245,0.0)";
 
       const dots = coords.map((c, i) =>
         `<circle class="spark-dot-hit" cx="${c[0]}" cy="${c[1]}" r="3.4" fill="#fff" stroke="${sparkColor}" stroke-width="2" data-tip="${ptLabels[i]}<br><b>${pts[i]}</b> inspeções acumuladas" />`
