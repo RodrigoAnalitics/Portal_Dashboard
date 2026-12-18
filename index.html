@@ -1118,6 +1118,152 @@
       color: #232138;
       border-color: rgba(35, 33, 56, 0.1);
     }
+
+    /* ===== CORES MAIS VIVAS + EFEITO 3D / SOMBRAS (SEM ALTERAR LAYOUT) ===== */
+    :root {
+      --violet: #5b46ff;
+      --violet-soft: #7f6eff;
+      --violet-pale: #ebe8ff;
+      --violet-grad: linear-gradient(145deg, #624dff 0%, #4d38f5 52%, #7d6bff 100%);
+      --ok: #12b84f;
+      --warn: #f59e0b;
+      --bad: #f43f5e;
+      --info: #0ea5e9;
+    }
+
+    /* Sombra 3D suave nos cards principais (Light) */
+    .kpi-card {
+      box-shadow:
+        0 14px 30px rgba(77, 56, 245, 0.10),
+        0 4px 10px rgba(21, 20, 39, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    .kpi-card:hover {
+      box-shadow:
+        0 20px 42px rgba(77, 56, 245, 0.22),
+        0 8px 18px rgba(21, 20, 39, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Efeito 3D nos mini-ícones dos KPIs */
+    .kpi-icon {
+      box-shadow: 0 5px 12px rgba(23, 22, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    .kpi-icon.red { background: linear-gradient(145deg, #ffe4e6 0%, #fecdd3 100%); }
+    .kpi-icon.violet { background: linear-gradient(145deg, #eeecff 0%, #dcd7ff 100%); }
+    .kpi-icon.cyan { background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%); }
+    .kpi-icon.green { background: linear-gradient(145deg, #dcfce7 0%, #bbf7d0 100%); }
+
+    /* Barras 3D mais vivas */
+    .bar-fill {
+      background: linear-gradient(180deg, #9182ff 0%, #5b46ff 60%, #432ee0 100%);
+      box-shadow: 0 6px 14px rgba(91, 70, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .bar-fill.muted-bar {
+      background: linear-gradient(180deg, #c7c0ff 0%, #9b90f7 100%);
+      box-shadow: 0 4px 10px rgba(91, 70, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    /* Mini-tiles 3D */
+    .mini-tile {
+      box-shadow: 0 6px 14px rgba(23, 22, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .mini-tile.active-tile {
+      background: linear-gradient(145deg, #6854ff 0%, #4d38f5 55%, #3f2cd1 100%);
+      box-shadow:
+        0 12px 24px rgba(77, 56, 245, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 8px rgba(32, 20, 120, 0.28);
+    }
+
+    /* Painel violeta/azul principal com profundidade 3D */
+    .detail-panel {
+      background: linear-gradient(145deg, #6854ff 0%, #4f3cf5 52%, #7563ff 100%);
+      box-shadow:
+        0 20px 44px rgba(77, 56, 245, 0.38),
+        inset 0 2px 1px rgba(255, 255, 255, 0.32),
+        inset 0 -6px 16px rgba(35, 22, 130, 0.25);
+    }
+    .d-card {
+      box-shadow:
+        0 8px 18px rgba(28, 18, 95, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .d-bar > span {
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+    }
+    .btn-primary {
+      background: linear-gradient(145deg, #6b57ff 0%, #4e3af5 100%);
+      box-shadow: 0 10px 22px rgba(78, 58, 245, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-white {
+      box-shadow: 0 10px 22px rgba(21, 20, 39, 0.22), inset 0 -2px 0 rgba(91, 70, 255, 0.1);
+    }
+
+    /* Supervisor selecionado com relevo 3D */
+    .sup-row.active {
+      background: linear-gradient(145deg, #6854ff 0%, #4f3cf5 60%, #7360ff 100%);
+      box-shadow:
+        0 14px 26px rgba(79, 60, 245, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -3px 8px rgba(30, 18, 110, 0.24);
+    }
+
+    /* ===== DARK MODE: MAIS VIVO + 3D FOSCO ===== */
+    [data-theme="dark"] {
+      --violet: #6f5bff;
+      --violet-soft: #9687ff;
+    }
+    [data-theme="dark"] .kpi-card {
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.32),
+        0 4px 12px rgba(104, 88, 214, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    [data-theme="dark"] .kpi-card:hover {
+      box-shadow:
+        0 22px 46px rgba(104, 88, 214, 0.30),
+        0 8px 18px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    [data-theme="dark"] .detail-panel {
+      background: linear-gradient(145deg, #594cd1 0%, #493da8 55%, #6d5ee0 100%);
+      box-shadow:
+        0 22px 46px rgba(64, 52, 165, 0.42),
+        inset 0 2px 1px rgba(255, 255, 255, 0.24),
+        inset 0 -8px 18px rgba(34, 26, 98, 0.28);
+    }
+    [data-theme="dark"] .detail-panel .d-card {
+      box-shadow:
+        0 8px 20px rgba(30, 22, 88, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    [data-theme="dark"] .mini-tile.active-tile {
+      background: linear-gradient(145deg, #5e50d6 0%, #4a3ead 60%, #7162e0 100%);
+      box-shadow:
+        0 12px 24px rgba(68, 56, 175, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.26),
+        inset 0 -3px 8px rgba(32, 24, 96, 0.3);
+    }
+    [data-theme="dark"] .sup-row.active {
+      background: linear-gradient(145deg, #5e50d6 0%, #4a3ead 60%, #7162e0 100%);
+      box-shadow:
+        0 14px 28px rgba(68, 56, 175, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        inset 0 -3px 8px rgba(32, 24, 96, 0.26);
+    }
+    [data-theme="dark"] .nav-pill button.active,
+    [data-theme="dark"] .board-tab.active {
+      background: linear-gradient(145deg, #6254dc 0%, #4d40b8 100%);
+      box-shadow: 0 8px 18px rgba(72, 60, 180, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    [data-theme="dark"] .bar-fill {
+      background: linear-gradient(180deg, #a194ff 0%, #6f5bff 55%, #4e3dd4 100%);
+      box-shadow: 0 6px 16px rgba(111, 91, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    [data-theme="dark"] .dark-board {
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
   </style>
 </head>
 <body>
