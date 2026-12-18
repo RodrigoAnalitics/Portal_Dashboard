@@ -1264,6 +1264,316 @@
     [data-theme="dark"] .dark-board {
       box-shadow: 0 24px 52px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
+
+    /* ===== PRETO BLACK PANTHER 3D ESMERALDA FULL (DARK MODE) ===== */
+    [data-theme="dark"] {
+      --bg-outer: #030705;
+      --bg-shell: #050c09;
+      --bg-card: #081510;
+      --bg-dark: #040a08;
+      --bg-dark-row: #0a1b14;
+      --bg-dark-row-hover: #102a1f;
+      --violet: #10b981;
+      --violet-soft: #34d399;
+      --violet-pale: rgba(16, 185, 129, 0.16);
+      --violet-grad: linear-gradient(145deg, #064e3b 0%, #059669 52%, #10b981 100%);
+      --ink: #e6fdf4;
+      --muted: #7ab39c;
+      --border: rgba(16, 185, 129, 0.22);
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.18);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --bad: #fb7185;
+      --bad-bg: rgba(244, 63, 94, 0.18);
+      --info: #38bdf8;
+      --info-bg: rgba(14, 165, 233, 0.18);
+      --shadow-shell: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(16, 185, 129, 0.08);
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.72), 0 0 20px rgba(16, 185, 129, 0.08), inset 0 1px 0 rgba(52, 211, 153, 0.2);
+    }
+
+    body[data-theme="dark"] {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(5, 150, 105, 0.14) 0%, transparent 42%),
+        linear-gradient(160deg, #020504 0%, #050d0a 50%, #010302 100%);
+    }
+
+    [data-theme="dark"] .app-shell {
+      background: linear-gradient(180deg, #06100c 0%, #040907 100%);
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.9),
+        0 0 50px rgba(16, 185, 129, 0.1),
+        inset 0 1px 0 rgba(52, 211, 153, 0.25);
+    }
+
+    [data-theme="dark"] .kpi-card {
+      background: linear-gradient(155deg, #0b1c15 0%, #06110c 100%);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.78),
+        0 4px 16px rgba(16, 185, 129, 0.14),
+        inset 0 1px 1px rgba(52, 211, 153, 0.24),
+        inset 0 -4px 12px rgba(0, 0, 0, 0.65);
+    }
+    [data-theme="dark"] .kpi-card:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.88),
+        0 8px 28px rgba(16, 185, 129, 0.28),
+        inset 0 1px 1px rgba(110, 231, 183, 0.35);
+    }
+
+    [data-theme="dark"] .nav-pill {
+      background: linear-gradient(145deg, #07140f 0%, #030806 100%);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(52, 211, 153, 0.22);
+    }
+    [data-theme="dark"] .nav-pill button {
+      color: #82baa4;
+    }
+    [data-theme="dark"] .nav-pill button:hover {
+      color: #e6fdf4;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    [data-theme="dark"] .nav-pill button.active,
+    [data-theme="dark"] .board-tab.active {
+      background: linear-gradient(145deg, #10b981 0%, #059669 60%, #047857 100%);
+      color: #02120c;
+      font-weight: 800;
+      box-shadow:
+        0 8px 20px rgba(16, 185, 129, 0.45),
+        inset 0 1px 1px rgba(167, 243, 208, 0.65),
+        inset 0 -2px 6px rgba(2, 44, 34, 0.45);
+    }
+
+    [data-theme="dark"] .dark-board {
+      background: linear-gradient(160deg, #07140f 0%, #040b08 100%);
+      color: #e6fdf4;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(16, 185, 129, 0.12),
+        inset 0 1px 0 rgba(52, 211, 153, 0.22);
+    }
+    [data-theme="dark"] .list-title {
+      color: #d1fae5;
+    }
+    [data-theme="dark"] .sup-row {
+      background: linear-gradient(145deg, #0a1b14 0%, #06120d 100%);
+      border: 1px solid rgba(16, 185, 129, 0.16);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(52, 211, 153, 0.12);
+    }
+    [data-theme="dark"] .sup-row:hover {
+      background: linear-gradient(145deg, #0f291f 0%, #091a13 100%);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+    [data-theme="dark"] .sup-name,
+    [data-theme="dark"] .sup-pct {
+      color: #e6fdf4;
+    }
+    [data-theme="dark"] .sup-sub {
+      color: #7ab39c;
+    }
+    [data-theme="dark"] .sup-avatar {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+    [data-theme="dark"] .sup-row.active {
+      background: linear-gradient(145deg, #065f46 0%, #059669 55%, #10b981 100%);
+      border-color: rgba(110, 231, 183, 0.5);
+      box-shadow:
+        0 16px 32px rgba(0, 0, 0, 0.72),
+        0 0 24px rgba(16, 185, 129, 0.35),
+        inset 0 1px 1px rgba(167, 243, 208, 0.45),
+        inset 0 -4px 10px rgba(2, 44, 34, 0.45);
+    }
+    [data-theme="dark"] .sup-row.active .status-chip {
+      background: #03150e;
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    [data-theme="dark"] .detail-panel {
+      background: linear-gradient(145deg, #064e3b 0%, #047857 45%, #10b981 100%);
+      color: #ecfdf5;
+      border: 1px solid rgba(110, 231, 183, 0.38);
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.8),
+        0 0 38px rgba(16, 185, 129, 0.28),
+        inset 0 2px 2px rgba(167, 243, 208, 0.35),
+        inset 0 -8px 22px rgba(2, 44, 34, 0.55);
+    }
+    [data-theme="dark"] .detail-panel .d-card {
+      background: rgba(2, 20, 14, 0.38);
+      border: 1px solid rgba(110, 231, 183, 0.24);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(167, 243, 208, 0.22);
+    }
+    [data-theme="dark"] .detail-panel .d-card:hover {
+      background: rgba(2, 26, 18, 0.52);
+      border-color: rgba(110, 231, 183, 0.48);
+    }
+    [data-theme="dark"] .detail-panel .d-bar > span {
+      background: linear-gradient(90deg, #6ee7b7 0%, #a7f3d0 100%);
+      box-shadow: 0 0 12px rgba(110, 231, 183, 0.75);
+    }
+    [data-theme="dark"] .detail-panel .btn-white {
+      background: linear-gradient(145deg, #ecfdf5 0%, #a7f3d0 100%);
+      color: #022c22;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="dark"] .mini-tile {
+      background: linear-gradient(145deg, #0a1b14 0%, #05100b 100%);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(52, 211, 153, 0.14);
+    }
+    [data-theme="dark"] .mini-tile.active-tile {
+      background: linear-gradient(145deg, #065f46 0%, #059669 55%, #10b981 100%);
+      color: #ecfdf5;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      box-shadow:
+        0 12px 26px rgba(0, 0, 0, 0.68),
+        0 0 20px rgba(16, 185, 129, 0.32),
+        inset 0 1px 1px rgba(167, 243, 208, 0.45);
+    }
+
+    [data-theme="dark"] .board-tabs-wrap {
+      background: linear-gradient(145deg, #081812 0%, #040b08 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(52, 211, 153, 0.22);
+    }
+    [data-theme="dark"] .board-tab {
+      color: #7ab39c;
+    }
+    [data-theme="dark"] .board-tab .tab-num {
+      background: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+    }
+    [data-theme="dark"] .filter-count {
+      background: linear-gradient(145deg, #10b981 0%, #047857 100%);
+      color: #02120c;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+    [data-theme="dark"] .bar-fill {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 55%, #047857 100%);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.48), inset 0 1px 0 rgba(209, 250, 229, 0.65);
+    }
+    [data-theme="dark"] .bar-fill.muted-bar {
+      background: linear-gradient(180deg, #1f5c45 0%, #0d3325 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    [data-theme="dark"] .truck-banner {
+      background: linear-gradient(135deg, #0a1d16 0%, #06130e 100%);
+      border-color: rgba(16, 185, 129, 0.28);
+      box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.18);
+    }
+    [data-theme="dark"] .chart-tooltip {
+      background: linear-gradient(145deg, #071711 0%, #030b08 100%);
+      color: #e6fdf4;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 16px rgba(16, 185, 129, 0.25);
+    }
+    [data-theme="dark"] .btn-primary {
+      background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+      color: #02120c;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(167, 243, 208, 0.6);
+    }
+
+    /* ===== TEMA CLARO (LIGHT MODE) 3D PREMIUM ===== */
+    body:not([data-theme="dark"]) {
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(91, 70, 255, 0.08) 0%, transparent 45%),
+        linear-gradient(145deg, #f3f2fa 0%, #e7e5f2 52%, #dedbea 100%);
+    }
+    body:not([data-theme="dark"]) .app-shell {
+      background: linear-gradient(180deg, #fbfbfe 0%, #f1f0f8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 30px 70px rgba(21, 20, 39, 0.14),
+        0 8px 24px rgba(91, 70, 255, 0.06),
+        inset 0 2px 0 rgba(255, 255, 255, 1),
+        inset 0 -3px 10px rgba(21, 20, 39, 0.04);
+    }
+    body:not([data-theme="dark"]) .kpi-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f6f5fc 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 36px rgba(45, 38, 120, 0.10),
+        0 6px 14px rgba(21, 20, 39, 0.05),
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 0 -4px 10px rgba(91, 70, 255, 0.04);
+    }
+    body:not([data-theme="dark"]) .kpi-card:hover {
+      border-color: rgba(127, 110, 255, 0.45);
+      box-shadow:
+        0 24px 46px rgba(77, 56, 245, 0.18),
+        0 10px 20px rgba(21, 20, 39, 0.08),
+        inset 0 2px 1px rgba(255, 255, 255, 1);
+    }
+    body:not([data-theme="dark"]) .badge-count,
+    body:not([data-theme="dark"]) .icon-btn,
+    body:not([data-theme="dark"]) .back-btn,
+    body:not([data-theme="dark"]) .sync-pill,
+    body:not([data-theme="dark"]) .theme-toggle,
+    body:not([data-theme="dark"]) .filter-select,
+    body:not([data-theme="dark"]) .filter-input,
+    body:not([data-theme="dark"]) .data-labels-toggle {
+      background: linear-gradient(145deg, #ffffff 0%, #f2f1fa 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 8px 18px rgba(21, 20, 39, 0.07),
+        0 2px 5px rgba(21, 20, 39, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(21, 20, 39, 0.03);
+    }
+    body:not([data-theme="dark"]) .nav-pill {
+      box-shadow:
+        0 14px 30px rgba(21, 20, 39, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.35);
+    }
+    body:not([data-theme="dark"]) .dark-board {
+      background: linear-gradient(160deg, #1b1932 0%, #111021 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 28px 60px rgba(15, 14, 30, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    body:not([data-theme="dark"]) .board-tabs-wrap {
+      background: linear-gradient(145deg, #ffffff 0%, #f1f0f9 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 30px rgba(21, 20, 39, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(21, 20, 39, 0.05);
+    }
+    body:not([data-theme="dark"]) .sup-row {
+      background: linear-gradient(145deg, #25233f 0%, #1b1a30 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    body:not([data-theme="dark"]) .mini-tile:not(.active-tile) {
+      background: linear-gradient(145deg, #ffffff 0%, #eeedf7 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 8px 18px rgba(21, 20, 39, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 5px rgba(21, 20, 39, 0.04);
+    }
+    body:not([data-theme="dark"]) .truck-banner {
+      background: linear-gradient(145deg, #f8f7fe 0%, #eae7fb 100%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 8px 18px rgba(91, 70, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 -2px 6px rgba(91, 70, 255, 0.06);
+    }
   </style>
 </head>
 <body>
@@ -1408,15 +1718,12 @@
       </select>
       <select class="filter-select" id="filterBase">
         <option value="ALL">Todas as bases (PA)</option>
-        <option value="Ananindeua">Ananindeua (PA)</option>
-        <option value="Belém">Belém (PA)</option>
-        <option value="Marituba">Marituba (PA)</option>
-        <option value="Castanhal">Castanhal (PA)</option>
+        <option value="Ananindeua">ELLCA PA</option>
       </select>
       <select class="filter-select" id="filterMes">
-        <option value="Dezembro 2026" selected>Dezembro 2026</option>
-        <option value="Novembro 2026">Novembro 2026</option>
-        <option value="Outubro 2026">Outubro 2026</option>
+        <option value="ALL" selected>Todos os meses (2026)</option>
+        <option value="NOVEMBRO">Novembro 2026</option>
+        <option value="DEZEMBRO">Dezembro 2026</option>
       </select>
       <input type="text" class="filter-input" id="filterSearch" placeholder="Buscar supervisor ou placa..." />
       <button class="data-labels-toggle" id="dataLabelsToggle" title="Mostrar ou ocultar rótulos de dados nos gráficos">🏷 Rótulos: ON</button>
@@ -1518,26 +1825,67 @@
   </div>
 
   <script>
-    // Dados ilustrativos — substitua pela chamada fetch() do Google Apps Script / Sheets quando conectar
-    const SHEET_API_URL = ""; // Ex.: "https://script.google.com/macros/s/SEU_ID/exec"
+    // Dados reais extraídos da aba INSPECOES da planilha:
+    // https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit
+    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwc_8bI-Fnc289wAEQO5Tjw7OYRDSP7On8c8c3IgiAMWfLqeXbnwcN5Qp9R8sAEvDLuhg/exec"; // Cole aqui a URL do Google Apps Script implantado
 
-    let supervisors = [
-      { id: "SUP-01", nome: "Marcos Oliveira", cargo: "Supervisor • Linha Viva", base: "Ananindeua", baseMeta: 12, baseFeitas: 10, campoMeta: 12, campoFeitas: 8, ultimaPlaca: "QVP-4A21", equipamento: "Cesto Duplo • Base PA" },
-      { id: "SUP-02", nome: "Rafael Mendes", cargo: "Supervisor • Poda & Rede", base: "Belém", baseMeta: 10, baseFeitas: 10, campoMeta: 10, campoFeitas: 10, ultimaPlaca: "OTB-8C12", equipamento: "Guindauto • Campo PA" },
-      { id: "SUP-03", nome: "André Souza", cargo: "Supervisor • Emergência", base: "Marituba", baseMeta: 12, baseFeitas: 9, campoMeta: 12, campoFeitas: 7, ultimaPlaca: "QVO-2D55", equipamento: "Cesto Simples • Campo PA" },
-      { id: "SUP-04", nome: "Lucas Ferreira", cargo: "Supervisor • Manutenção", base: "Castanhal", baseMeta: 10, baseFeitas: 8, campoMeta: 10, campoFeitas: 6, ultimaPlaca: "NSH-9E30", equipamento: "Cesto Duplo • Base PA" },
-      { id: "SUP-05", nome: "Diego Santos", cargo: "Supervisor • Construção", base: "Ananindeua", baseMeta: 10, baseFeitas: 10, campoMeta: 10, campoFeitas: 10, ultimaPlaca: "QWL-1F88", equipamento: "Guindauto • Campo PA" },
-      { id: "SUP-06", nome: "Thiago Costa", cargo: "Supervisor • Inspeção", base: "Belém", baseMeta: 12, baseFeitas: 10, campoMeta: 12, campoFeitas: 10, ultimaPlaca: "QVY-7B40", equipamento: "Cesto Simples • Base PA" }
+    let rawRecords = [
+      // NOVEMBRO 2026
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-01", nome: "AMIEL", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 7, baseFeitas: 7, campoMeta: 7, campoFeitas: 7, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-02", nome: "ADRIANO", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 8, campoMeta: 8, campoFeitas: 8, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-03", nome: "JULIO", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 8, campoMeta: 8, campoFeitas: 8, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-04", nome: "ELENILSON", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 7, baseFeitas: 7, campoMeta: 7, campoFeitas: 7, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-05", nome: "JANILSON", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 5, baseFeitas: 5, campoMeta: 5, campoFeitas: 6, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-06", nome: "WALBER NOVAIS", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 8, campoMeta: 22, campoFeitas: 22, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      { ano: 2026, mes: "NOVEMBRO", id: "SUP-07", nome: "JOSE CARLOS", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 9, campoMeta: 22, campoFeitas: 22, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Atingida" },
+      // DEZEMBRO 2026
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-01", nome: "AMIEL", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 7, baseFeitas: 0, campoMeta: 7, campoFeitas: 0, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" },
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-02", nome: "ADRIANO", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 0, campoMeta: 8, campoFeitas: 0, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" },
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-03", nome: "JULIO", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 0, campoMeta: 8, campoFeitas: 0, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" },
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-04", nome: "ELENILSON", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 7, baseFeitas: 2, campoMeta: 7, campoFeitas: 4, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" },
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-05", nome: "JANILSON", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 5, baseFeitas: 0, campoMeta: 5, campoFeitas: 0, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" },
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-06", nome: "WALBER NOVAIS", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 2, campoMeta: 22, campoFeitas: 0, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" },
+      { ano: 2026, mes: "DEZEMBRO", id: "SUP-07", nome: "JOSE CARLOS", cargo: "Supervisor • Campo & Base", base: "Ananindeua", baseMeta: 8, baseFeitas: 2, campoMeta: 22, campoFeitas: 0, ultimaPlaca: "—", equipamento: "Inspeção Consolidada", statusPlanilha: "Não Atingida" }
     ];
 
     let state = {
       selectedId: "SUP-01",
-      boardTab: "PENDENTE",
+      boardTab: "ALL",
       filterSup: "ALL",
       filterStatus: "ALL",
       filterBase: "ALL",
+      filterMes: "ALL",
       search: ""
     };
+
+    function aggregateBySupervisor(mesFilter) {
+      const subset = mesFilter === "ALL" ? rawRecords : rawRecords.filter(r => r.mes === mesFilter);
+      const map = new Map();
+      subset.forEach(r => {
+        if (!map.has(r.nome)) {
+          map.set(r.nome, {
+            id: r.id,
+            nome: r.nome,
+            cargo: r.cargo,
+            base: r.base,
+            baseMeta: 0,
+            baseFeitas: 0,
+            campoMeta: 0,
+            campoFeitas: 0,
+            ultimaPlaca: mesFilter === "ALL" ? "Nov + Dez" : r.mes,
+            equipamento: `Ciclo 2026 • ${mesFilter === "ALL" ? "Consolidado" : r.mes}`
+          });
+        }
+        const agg = map.get(r.nome);
+        agg.baseMeta += Number(r.baseMeta) || 0;
+        agg.baseFeitas += Number(r.baseFeitas) || 0;
+        agg.campoMeta += Number(r.campoMeta) || 0;
+        agg.campoFeitas += Number(r.campoFeitas) || 0;
+      });
+      return Array.from(map.values());
+    }
+
+    let supervisors = aggregateBySupervisor(state.filterMes);
 
     const initials = (name) => name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
 
@@ -1612,9 +1960,9 @@
       const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
       const areaD = `${d} L${coords[coords.length - 1][0].toFixed(1)},66 L${coords[0][0].toFixed(1)},66 Z`;
       const isDark = document.body.getAttribute("data-theme") === "dark";
-      const sparkColor = isDark ? "#8f82ff" : "#5e4df5";
-      const gradTop = isDark ? "rgba(143,130,255,0.42)" : "rgba(94,77,245,0.28)";
-      const gradBot = isDark ? "rgba(143,130,255,0.0)" : "rgba(94,77,245,0.0)";
+      const sparkColor = isDark ? "#34d399" : "#5e4df5";
+      const gradTop = isDark ? "rgba(16,185,129,0.45)" : "rgba(94,77,245,0.28)";
+      const gradBot = isDark ? "rgba(16,185,129,0.0)" : "rgba(94,77,245,0.0)";
 
       const dots = coords.map((c, i) =>
         `<circle class="spark-dot-hit" cx="${c[0]}" cy="${c[1]}" r="3.4" fill="#fff" stroke="${sparkColor}" stroke-width="2" data-tip="${ptLabels[i]}<br><b>${pts[i]}</b> inspeções acumuladas" />`
@@ -1802,13 +2150,22 @@
     supSel.addEventListener("change", (e) => { state.filterSup = e.target.value; render(); });
     document.getElementById("filterStatus").addEventListener("change", (e) => { state.filterStatus = e.target.value; render(); });
     document.getElementById("filterBase").addEventListener("change", (e) => { state.filterBase = e.target.value; render(); });
+    document.getElementById("filterMes").addEventListener("change", (e) => {
+      state.filterMes = e.target.value;
+      supervisors = aggregateBySupervisor(state.filterMes);
+      populateSupervisorSelect();
+      render();
+    });
     document.getElementById("filterSearch").addEventListener("input", (e) => { state.search = e.target.value.trim(); render(); });
 
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      state = { selectedId: "SUP-01", boardTab: "PENDENTE", filterSup: "ALL", filterStatus: "ALL", filterBase: "ALL", search: "" };
+      state = { selectedId: "SUP-01", boardTab: "ALL", filterSup: "ALL", filterStatus: "ALL", filterBase: "ALL", filterMes: "ALL", search: "" };
+      supervisors = aggregateBySupervisor("ALL");
+      populateSupervisorSelect();
       supSel.value = "ALL";
       document.getElementById("filterStatus").value = "ALL";
       document.getElementById("filterBase").value = "ALL";
+      document.getElementById("filterMes").value = "ALL";
       document.getElementById("filterSearch").value = "";
       document.querySelectorAll(".board-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === "PENDENTE"));
       render();
