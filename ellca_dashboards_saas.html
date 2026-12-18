@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-nav="rail">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ELLCA | Portal de Dashboards</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- GSAP 3 + Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ================= TEMAS ================= */
+        :root, [data-theme="light"] {
+            --bg-outer: #f8fafc;       /* Branco Neve */
+            --bg-inner: #eef3f9;       /* Branco Gelo */
+            --surface: #ffffff;
+            --surface-2: #f1f5f9;
+            --surface-glass: rgba(255, 255, 255, 0.86);
+            --border: rgba(15, 23, 42, 0.08);
+            --border-strong: rgba(15, 23, 42, 0.14);
+
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-soft: #64748b;
+
+            --accent-1: #0b57d0;       /* Azul ELLCA Royal */
+            --accent-2: #0284c7;       /* Azul Safira */
+            --accent-soft: rgba(11, 87, 208, 0.10);
+            --accent-contrast: #ffffff;
+            --pill-active-bg: #0f172a;
+            --pill-active-fg: #ffffff;
+
+            --ok: #059669;
+            --ok-soft: rgba(5, 150, 105, 0.11);
+            --warn: #d97706;
+            --warn-soft: rgba(217, 119, 6, 0.12);
+            --danger: #dc2626;
+            --danger-soft: rgba(220, 38, 38, 0.11);
+
+            --chart-1: #0b57d0;
+            --chart-2: #06b6d4;
+            --chart-3: #10b981;
+            --chart-4: #f59e0b;
+            --chart-grid: rgba(15, 23, 42, 0.06);
+            --tooltip-bg: #0f172a;
+            --tooltip-fg: #f8fafc;
+
+            --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+            --shadow-float: 0 14px 40px rgba(15, 23, 42, 0.11);
+            --canvas-dot: rgba(11, 87, 208, 0.18);
+        }
+
+        [data-theme="dark"] {
+            --bg-outer: #04060a;       /* Black Panther */
+            --bg-inner: #080c14;
+            --surface: #0e1420;
+            --surface-2: #141c2c;
+            --surface-glass: rgba(12, 18, 30, 0.84);
+            --border: rgba(203, 213, 225, 0.09);
+            --border-strong: rgba(203, 213, 225, 0.18);
+
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --text-soft: #94a3b8;
+
+            --accent-1: #c5f82a;       /* Verde-amarelado neon */
+            --accent-2: #38bdf8;       /* Azul elétrico */
+            --accent-soft: rgba(197, 248, 42, 0.12);
+            --accent-contrast: #06090f;
+            --pill-active-bg: #c5f82a;
+            --pill-active-fg: #06090f;
+
+            --ok: #c5f82a;
+            --ok-soft: rgba(197, 248, 42, 0.14);
+            --warn: #fbbf24;
+            --warn-soft: rgba(251, 191, 36, 0.14);
+            --danger: #fb7185;
+            --danger-soft: rgba(251, 113, 133, 0.14);
+
+            --chart-1: #c5f82a;
+            --chart-2: #38bdf8;
+            --chart-3: #2dd4bf;
+            --chart-4: #fbbf24;
+            --chart-grid: rgba(255, 255, 255, 0.06);
+            --tooltip-bg: #020408;
+            --tooltip-fg: #f8fafc;
+
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+            --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.48);
+            --shadow-float: 0 18px 46px rgba(0, 0, 0, 0.62);
+            --canvas-dot: rgba(197, 248, 42, 0.28);
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-outer);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.35s ease, color 0.3s ease;
+        }
+
+        #ambientCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.65;
+        }
+
+        /* ================= SHELL ADAPTATIVO ================= */
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            min-height: 100dvh;
+            padding: clamp(12px, 1.8vw, 22px);
+            display: flex;
+            gap: clamp(12px, 1.6vw, 20px);
+            align-items: flex-start;
+        }
+
+        [data-nav="top"] .app-shell {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        [data-nav="hidden"] .nav-pill {
+            transform: translateX(-140%);
+            opacity: 0;
+            pointer-events: none;
+            position: fixed;
+        }
+
+        /* ================= MENU EM PÍLULA FLUTUANTE ================= */
+        .nav-pill {
+            position: sticky;
+            top: clamp(12px, 1.8vw, 22px);
+            z-index: 40;
+            background: var(--surface-glass);
+            backdrop-filter: blur(20px) saturate(140%);
+            -webkit-backdrop-filter: blur(20px) saturate(140%);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-float);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 10px;
+            border-radius: 999px;
+            gap: 8px;
+            width: 64px;
+            flex-shrink: 0;
+            transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-radius 0.35s ease,
+                        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.28s ease,
+                        background 0.3s ease;
+        }
+
+        [data-nav="expanded"] .nav-pill {
+            width: 232px;
+            border-radius: 26px;
+            align-items: stretch;
+            padding: 14px 12px;
+        }
+
+        [data-nav="top"] .nav-pill {
+            position: sticky;
+            top: 12px;
+            width: 100%;
+            flex-direction: row;
+            justify-content: space-between;
+            border-radius: 999px;
+            padding: 8px 14px;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 4px;
+            margin-bottom: 6px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        [data-nav="expanded"] .nav-brand {
+            justify-content: flex-start;
+            padding: 4px 8px;
+        }
+
+        [data-nav="top"] .nav-brand {
+            margin-bottom: 0;
+            padding: 2px 6px;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: var(--accent-contrast);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: 900;
+            box-shadow: 0 6px 18px var(--accent-soft);
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: none;
+            flex-direction: column;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .brand-text strong {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+        }
+
+        .brand-text span {
+            font-size: 9.5px;
+            color: var(--text-soft);
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        [data-nav="expanded"] .brand-text,
+        [data-nav="top"] .brand-text {
+            display: flex;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+            align-items: center;
+        }
+
+        [data-nav="expanded"] .nav-items {
+            align-items: stretch;
+        }
+
+        [data-nav="top"] .nav-items {
+            flex-direction: row;
+            width: auto;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        [data-nav="top"] .nav-items::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            width: 44px;
+            height: 44px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--text-soft);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 0.22s ease, background 0.25s ease, transform 0.2s ease, width 0.3s ease;
+            white-space: nowrap;
+        }
+
+        [data-nav="expanded"] .nav-btn {
+            width: 100%;
+            justify-content: flex-start;
+            padding: 0 14px;
+            height: 42px;
+        }
+
+        [data-nav="top"] .nav-btn {
+            width: auto;
+            height: 36px;
+            padding: 0 13px;
+            font-size: 12px;
+        }
+
+        .nav-btn i {
+            font-size: 15px;
+            width: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .nav-btn .nav-label {
+            display: none;
+        }
+
+        [data-nav="expanded"] .nav-btn .nav-label,
+        [data-nav="top"] .nav-btn .nav-label {
+            display: inline;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-main);
+            background: var(--surface-2);
+        }
+
+        .nav-btn.active {
+            background: var(--pill-active-bg);
+            color: var(--pill-active-fg);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+        }
+
+        .nav-btn[data-tip]::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: calc(100% + 12px);
+            top: 50%;
+            transform: translateY(-50%) translateX(-4px);
+            background: var(--tooltip-bg);
+            color: var(--tooltip-fg);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        [data-nav="rail"] .nav-btn:hover::after {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .nav-divider {
+            width: 24px;
+            height: 1px;
+            background: var(--border-strong);
+            margin: 4px 0;
+        }
+
+        [data-nav="expanded"] .nav-divider { width: 100%; }
+        [data-nav="top"] .nav-divider { display: none; }
+
+        .nav-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        [data-nav="expanded"] .nav-footer { align-items: stretch; }
+        [data-nav="top"] .nav-footer {
+            flex-direction: row;
+            width: auto;
+            margin-top: 0;
+        }
+
+        /* ================= BOTÃO FLUTUANTE QUANDO MENU OCULTO ================= */
+        .restore-nav-btn {
+            position: fixed;
+            left: 16px;
+            bottom: 16px;
+            z-index: 60;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-glass);
+            backdrop-filter: blur(16px);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-float);
+        }
+
+        [data-nav="hidden"] .restore-nav-btn {
+            display: inline-flex;
+        }
+
+        /* ================= ÁREA PRINCIPAL ================= */
+        .main-panel {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            background: var(--bg-inner);
+            border: 1px solid var(--border);
+            border-radius: clamp(20px, 2.2vw, 30px);
+            padding: clamp(16px, 2.2vw, 28px);
+            box-shadow: var(--shadow-md);
+            transition: background 0.35s ease, border-color 0.3s ease;
+        }
+
+        /* ================= HEADER + ABAS SEGMENTADAS ================= */
+        .top-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: clamp(16px, 2vw, 22px);
+        }
+
+        .title-block h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(19px, 2.2vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .title-block p {
+            font-size: clamp(11.5px, 1vw, 13px);
+            color: var(--text-soft);
+            margin-top: 3px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .seg-tabs {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 4px;
+            border-radius: 999px;
+            gap: 2px;
+            box-shadow: var(--shadow-sm);
+            max-width: 100%;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .seg-tabs::-webkit-scrollbar { display: none; }
+
+        .seg-indicator {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            height: calc(100% - 8px);
+            border-radius: 999px;
+            background: var(--pill-active-bg);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 0;
+        }
+
+        .seg-tab {
+            position: relative;
+            z-index: 1;
+            border: 0;
+            background: transparent;
+            color: var(--text-soft);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: color 0.25s ease;
+        }
+
+        .seg-tab.active {
+            color: var(--pill-active-fg);
+        }
+
+        .icon-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            height: 36px;
+            padding: 0 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.25s ease;
+        }
+
+        .icon-pill-btn:hover {
+            transform: translateY(-1px);
+            border-color: var(--border-strong);
+        }
+
+        .icon-pill-btn i {
+            color: var(--accent-1);
+        }
+
+        /* ================= BARRA DE FILTROS ================= */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: clamp(14px, 2vw, 20px);
+        }
+
+        .filter-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-soft);
+            padding: 0 6px;
+        }
+
+        .filter-select, .filter-input {
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            border-color: var(--accent-1);
+        }
+
+        .filter-spacer {
+            flex: 1;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--ok-soft);
+            color: var(--ok);
+        }
+
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--ok);
+            box-shadow: 0 0 8px var(--ok);
+            animation: pulseDot 2s ease-in-out infinite;
+        }
+
+        /* ================= KPI STRIP ================= */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: clamp(10px, 1.4vw, 16px);
+            margin-bottom: clamp(14px, 2vw, 20px);
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: clamp(14px, 1.6vw, 20px);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-1);
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kpi-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-soft);
+        }
+
+        .kpi-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: var(--accent-soft);
+            color: var(--accent-1);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .kpi-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(20px, 2.1vw, 27px);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.15;
+        }
+
+        .kpi-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-soft);
+        }
+
+        .delta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 10.5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .delta-up { background: var(--ok-soft); color: var(--ok); }
+        .delta-warn { background: var(--warn-soft); color: var(--warn); }
+        .delta-down { background: var(--danger-soft); color: var(--danger); }
+
+        /* ================= GRID DE GRÁFICOS ================= */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1.45fr 1fr;
+            gap: clamp(12px, 1.5vw, 18px);
+            margin-bottom: clamp(14px, 2vw, 20px);
+        }
+
+        .card-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: clamp(16px, 1.8vw, 22px);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-panel:hover {
+            border-color: var(--border-strong);
+            box-shadow: var(--shadow-md);
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .panel-head h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14.5px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .panel-head p {
+            font-size: 11.5px;
+            color: var(--text-soft);
+            margin-top: 2px;
+        }
+
+        .panel-badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: clamp(230px, 30vh, 290px);
+            width: 100%;
+        }
+
+        .chart-wrap.sm {
+            height: clamp(210px, 26vh, 250px);
+        }
+
+        /* ================= TABELA EXECUTIVA ================= */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+        }
+
+        th {
+            text-align: left;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-soft);
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 12px;
+            font-size: 12.5px;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            font-variant-numeric: tabular-nums;
+        }
+
+        tr:last-child td { border-bottom: 0; }
+        tbody tr {
+            transition: background 0.18s ease;
+        }
+        tbody tr:hover {
+            background: var(--surface-2);
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
+
+        /* ================= RESPONSIVO ================= */
+        @media (max-width: 1120px) {
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 720px) {
+            .app-shell {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .nav-pill {
+                position: sticky;
+                top: 8px;
+                width: 100% !important;
+                flex-direction: row !important;
+                justify-content: space-between;
+                border-radius: 999px !important;
+                padding: 6px 10px !important;
+                align-items: center !important;
+            }
+            .nav-items {
+                flex-direction: row !important;
+                width: auto !important;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .nav-items::-webkit-scrollbar { display: none; }
+            .nav-btn {
+                width: 38px !important;
+                height: 38px !important;
+                padding: 0 !important;
+                justify-content: center !important;
+            }
+            .nav-btn .nav-label,
+            .brand-text,
+            .nav-divider {
+                display: none !important;
+            }
+            .nav-footer {
+                flex-direction: row !important;
+                width: auto !important;
+                margin-top: 0 !important;
+            }
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Botão flutuante para restaurar menu se oculto -->
+    <button class="restore-nav-btn" id="restoreNavBtn" type="button">
+        <i class="fa-solid fa-bars"></i>
+        <span>Mostrar Menu</span>
+    </button>
+
+    <div class="app-shell">
+        <!-- Menu Lateral em Pílula Flutuante -->
+        <aside class="nav-pill" id="navPill" aria-label="Navegação de Dashboards">
+            <a href="#" class="nav-brand" id="navHome">
+                <div class="brand-mark"><i class="fa-solid fa-bolt"></i></div>
+                <div class="brand-text">
+                    <strong>ELLCA BI</strong>
+                    <span>Painel Executivo</span>
+                </div>
+            </a>
+
+            <nav class="nav-items" id="navItems">
+                <button class="nav-btn active" data-module="overview" data-tip="Visão Geral">
+                    <i class="fa-solid fa-grid-2 fa-border-all"></i>
+                    <span class="nav-label">Visão Geral</span>
+                </button>
+                <button class="nav-btn" data-module="faturamento" data-tip="Faturamento">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                    <span class="nav-label">Faturamento</span>
+                </button>
+                <button class="nav-btn" data-module="medicao" data-tip="Medição">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <span class="nav-label">Medição</span>
+                </button>
+                <button class="nav-btn" data-module="sms" data-tip="Inspeção & SMS">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span class="nav-label">Inspeção &amp; SMS</span>
+                </button>
+                <button class="nav-btn" data-module="almoxarifado" data-tip="Almoxarifado">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span class="nav-label">Almoxarifado</span>
+                </button>
+                <button class="nav-btn" data-module="estrutura" data-tip="Estrutura & Frota">
+                    <i class="fa-solid fa-truck-moving"></i>
+                    <span class="nav-label">Estrutura</span>
+                </button>
+            </nav>
+
+            <div class="nav-divider"></div>
+
+            <div class="nav-footer">
+                <button class="nav-btn" id="layoutToggleBtn" data-tip="Modo do Menu">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span class="nav-label">Modo Menu</span>
+                </button>
+                <button class="nav-btn" id="themeToggleBtn" data-tip="Alternar Tema">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    <span class="nav-label" id="themeLabel">Tema Black</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Painel Principal -->
+        <main class="main-panel" id="mainPanel">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="title-block">
+                    <h1 id="pageTitle">Visão Geral Executiva</h1>
+                    <p id="pageSubtitle">Consolidado estratégico de faturamento, medição, SMS, almoxarifado e estrutura da base.</p>
+                </div>
+
+                <div class="header-controls">
+                    <div class="seg-tabs" id="subTabs" style="display:none;">
+                        <div class="seg-indicator" id="segIndicator"></div>
+                    </div>
+
+                    <button class="icon-pill-btn" id="quickLayoutBtn" type="button" title="Alternar posição da barra">
+                        <i class="fa-solid fa-sliders"></i>
+                        <span id="layoutModeText">Pílula Fina</span>
+                    </button>
+
+                    <button class="icon-pill-btn" id="quickThemeBtn" type="button" title="Alternar tema Light / Black Panther">
+                        <i class="fa-solid fa-circle-half-stroke"></i>
+                        <span id="quickThemeText">Light</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Barra de Filtros Globais -->
+            <section class="filter-bar" aria-label="Filtros do Dashboard">
+                <span class="filter-label"><i class="fa-solid fa-filter"></i> Filtros</span>
+
+                <select class="filter-select" id="filterYear" aria-label="Filtrar por Ano">
+                    <option value="2026" selected>Ano: 2026</option>
+                    <option value="2025">Ano: 2025</option>
+                </select>
+
+                <select class="filter-select" id="filterMonth" aria-label="Filtrar por Mês">
+                    <option value="ALL" selected>Mês: Todos</option>
+                    <option value="0">Janeiro</option>
+                    <option value="1">Fevereiro</option>
+                    <option value="2">Março</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Maio</option>
+                    <option value="5">Junho</option>
+                    <option value="6">Julho</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Setembro</option>
+                    <option value="9">Outubro</option>
+                    <option value="10">Novembro</option>
+                    <option value="11">Dezembro</option>
+                </select>
+
+                <input type="date" class="filter-input" id="filterDate" aria-label="Filtrar por Data Específica" title="Data específica (opcional)">
+
+                <select class="filter-select" id="filterVehicle" aria-label="Filtrar por Tipo de Veículo" style="display:none;">
+                    <option value="ALL" selected>Veículo: Todos</option>
+                    <option value="Guindauto">Guindauto</option>
+                    <option value="Cesto Aéreo">Cesto Aéreo</option>
+                    <option value="Caminhão Baú">Caminhão Baú</option>
+                    <option value="Pick-up 4x4">Pick-up 4x4</option>
+                    <option value="Moto">Moto</option>
+                </select>
+
+                <button class="icon-pill-btn" id="clearFiltersBtn" type="button" style="height:34px; font-size:11px;">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Limpar</span>
+                </button>
+
+                <span class="filter-spacer"></span>
+
+                <span class="live-badge">
+                    <span class="live-dot"></span>
+                    <span id="dataBadgeText">Dados Simulados • Base Pronta</span>
+                </span>
+            </section>
+
+            <!-- KPIs -->
+            <section class="kpi-grid" id="kpiGrid"></section>
+
+            <!-- Gráficos -->
+            <section class="charts-grid">
+                <article class="card-panel anim-block">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="chartMainTitle">Evolução Mensal</h2>
+                            <p id="chartMainSub">Comparativo do período selecionado vs. meta operacional</p>
+                        </div>
+                        <span class="panel-badge" id="chartMainBadge">R$ • 2026</span>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="card-panel anim-block">
+                    <div class="panel-head">
+                        <div>
+                            <h2 id="chartSideTitle">Distribuição por Categoria</h2>
+                            <p id="chartSideSub">Participação proporcional no consolidado</p>
+                        </div>
+                        <span class="panel-badge" id="chartSideBadge">Mix %</span>
+                    </div>
+                    <div class="chart-wrap sm">
+                        <canvas id="sideChart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Tabela Detalhada -->
+            <section class="card-panel anim-block">
+                <div class="panel-head">
+                    <div>
+                        <h2 id="tableTitle">Detalhamento Operacional</h2>
+                        <p id="tableSub">Registros filtrados em tempo real (substituível pela sua planilha)</p>
+                    </div>
+                    <span class="panel-badge" id="tableCountBadge">0 registros</span>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead id="tableHead"></thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const MONTHS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const NAV_MODES = [
+                { id: 'rail', label: 'Pílula Fina' },
+                { id: 'expanded', label: 'Expandida' },
+                { id: 'top', label: 'Topo' },
+                { id: 'hidden', label: 'Oculta' }
+            ];
+
+            const state = {
+                module: 'overview',
+                subTab: 'default',
+                year: '2026',
+                month: 'ALL',
+                date: '',
+                vehicle: 'ALL',
+                theme: 'light',
+                navModeIdx: 0
+            };
+
+            let mainChart = null;
+            let sideChart = null;
+
+            /* ================= DADOS FICTÍCIOS ESTRUTURADOS ================= */
+            const DB = {
+                faturamento: {
+                    '2026': [1.85, 2.02, 2.18, 2.11, 2.35, 2.48, 2.41, 2.62, 2.75, 2.69, 2.84, 3.05],
+                    '2025': [1.62, 1.71, 1.84, 1.79, 1.98, 2.05, 2.01, 2.19, 2.28, 2.24, 2.39, 2.58],
+                    meta:   [1.90, 2.00, 2.10, 2.15, 2.25, 2.35, 2.40, 2.50, 2.60, 2.65, 2.75, 2.90],
+                    mix: [
+                        { label: 'Obras & Expansão', value: 42 },
+                        { label: 'Manutenção BT/MT', value: 31 },
+                        { label: 'Emergencial', value: 17 },
+                        { label: 'Serviços Especiais', value: 10 }
+                    ],
+                    rows: [
+                        ['FAT-2026-104', 'Obras & Expansão', 'Lote Norte', 'R$ 684.200', 'Faturado', 'ok'],
+                        ['FAT-2026-105', 'Manutenção BT/MT', 'Cidade Nova', 'R$ 492.850', 'Faturado', 'ok'],
+                        ['FAT-2026-106', 'Emergencial', 'Ananindeua', 'R$ 218.400', 'Em Análise', 'warn'],
+                        ['FAT-2026-107', 'Serviços Especiais', 'Belém Centro', 'R$ 154.900', 'Faturado', 'ok'],
+                        ['FAT-2026-108', 'Obras & Expansão', 'Região Ilhas', 'R$ 312.600', 'Pendente', 'warn']
+                    ]
+                },
+                medicao: {
+                    '2026': [1.78, 1.95, 2.12, 2.08, 2.29, 2.41, 2.36, 2.54, 2.68, 2.62, 2.77, 2.94],
+                    '2025': [1.54, 1.66, 1.79, 1.74, 1.91, 1.99, 1.95, 2.12, 2.20, 2.17, 2.31, 2.49],
+                    meta:   [1.82, 1.94, 2.08, 2.10, 2.22, 2.30, 2.34, 2.45, 2.55, 2.60, 2.70, 2.85],
+                    mix: [
+                        { label: 'Aprovada', value: 78 },
+                        { label: 'Em Validação', value: 15 },
+                        { label: 'Glosa / Ajuste', value: 7 }
+                    ],
+                    rows: [
+                        ['MED-09/2026', 'Contrato Principal', '142 OS', 'R$ 1.120.400', 'Aprovada', 'ok'],
+                        ['MED-10/2026', 'Podas & Faixa', '89 OS', 'R$ 342.100', 'Em Validação', 'warn'],
+                        ['MED-11/2026', 'Emergencial 24h', '64 OS', 'R$ 298.750', 'Aprovada', 'ok'],
+                        ['MED-12/2026', 'Iluminação Pública', '37 OS', 'R$ 94.300', 'Ajuste', 'down']
+                    ]
+                },
+                sms: {
+                    campo: [86, 92, 88, 95, 91, 97, 94, 98, 96, 99, 95, 102],
+                    base:  [28, 31, 26, 33, 29, 34, 30, 35, 32, 36, 31, 38],
+                    mix: [
+                        { label: 'Conformes', value: 84 },
+                        { label: 'Observação Leve', value: 11 },
+                        { label: 'Desvio Crítico', value: 5 }
+                    ],
+                    rows: [
+                        ['INS-884', 'Campo', 'Equipe LV-04', '98%', 'Conforme', 'ok'],
+                        ['INS-885', 'Base', 'Pátio Principal', '94%', 'Conforme', 'ok'],
+                        ['INS-886', 'Campo', 'Equipe MT-11', '82%', 'Observação', 'warn'],
+                        ['INS-887', 'Campo', 'Equipe EM-02', '100%', 'Conforme', 'ok'],
+                        ['INS-888', 'Base', 'Almoxarifado EPI', '76%', 'Ação Imediata', 'down']
+                    ]
+                },
+                almoxarifado: {
+                    epiSaida: [320, 345, 310, 380, 362, 395, 374, 412, 389, 428, 405, 440],
+                    epcSaida: [84, 91, 78, 96, 89, 104, 92, 109, 98, 114, 102, 118],
+                    mix: [
+                        { label: 'Luvas / Mangas', value: 36 },
+                        { label: 'Capacetes / Óculos', value: 24 },
+                        { label: 'Botinas / Uniformes', value: 22 },
+                        { label: 'EPC / Aterramento', value: 18 }
+                    ],
+                    rowsSaida: [
+                        ['SAI-4021', 'EPI', 'Luva Isolante Classe 2', '24 pares', 'Equipe MT-08', 'ok'],
+                        ['SAI-4022', 'EPC', 'Conjunto Aterramento', '03 kits', 'Equipe LV-02', 'ok'],
+                        ['SAI-4023', 'EPI', 'Botina Elétrica nº 41', '12 pares', 'Turma Nova', 'ok'],
+                        ['SAI-4024', 'EPC', 'Vara de Manobra', '02 un', 'Equipe EM-05', 'warn']
+                    ],
+                    rowsEstoque: [
+                        ['EST-101', 'EPI', 'Luva Vaqueta', '184 pares', 'Mín: 120', 'ok'],
+                        ['EST-102', 'EPI', 'Capacete Aba Frontal', '92 un', 'Mín: 60', 'ok'],
+                        ['EST-103', 'EPC', 'Detector de Tensão', '11 un', 'Mín: 15', 'down'],
+                        ['EST-104', 'EPC', 'Cone de Sinalização', '46 un', 'Mín: 40', 'warn']
+                    ]
+                },
+                estrutura: [
+                    { placa: 'QDA-4E21', tipo: 'Guindauto', status: 'Ativo', base: 'Sede Ananindeua', km: '48.210 km', badge: 'ok' },
+                    { placa: 'QDB-8H10', tipo: 'Guindauto', status: 'Ativo', base: 'Sede Ananindeua', km: '61.540 km', badge: 'ok' },
+                    { placa: 'QDC-2A94', tipo: 'Cesto Aéreo', status: 'Ativo', base: 'Base Belém', km: '39.870 km', badge: 'ok' },
+                    { placa: 'QDD-7M55', tipo: 'Cesto Aéreo', status: 'Manutenção', base: 'Oficina Central', km: '82.100 km', badge: 'warn' },
+                    { placa: 'QDE-9K12', tipo: 'Caminhão Baú', status: 'Ativo', base: 'Almoxarifado', km: '54.300 km', badge: 'ok' },
+                    { placa: 'QDF-1P33', tipo: 'Pick-up 4x4', status: 'Ativo', base: 'Supervisão', km: '27.490 km', badge: 'ok' },
+                    { placa: 'QDG-5L78', tipo: 'Pick-up 4x4', status: 'Reserva', base: 'Sede Ananindeua', km: '19.880 km', badge: 'warn' },
+                    { placa: 'QDH-3C09', tipo: 'Moto', status: 'Ativo', base: 'Fiscalização', km: '14.220 km', badge: 'ok' },
+                    { placa: 'QDI-6T44', tipo: 'Moto', status: 'Ativo', base: 'Emergencial', km: '22.610 km', badge: 'ok' },
+                    { placa: 'QDJ-0R67', tipo: 'Guindauto', status: 'Ativo', base: 'Base Belém', km: '43.900 km', badge: 'ok' }
+                ]
+            };
+
+            /* ================= CONFIGURAÇÃO DOS MÓDULOS ================= */
+            const MODULE_META = {
+                overview: {
+                    title: 'Visão Geral Executiva',
+                    sub: 'Consolidado estratégico de faturamento, medição, SMS, almoxarifado e estrutura da base.',
+                    tabs: []
+                },
+                faturamento: {
+                    title: 'Faturamento',
+                    sub: 'Acompanhamento mensal de receita faturada, metas e mix de contratos.',
+                    tabs: []
+                },
+                medicao: {
+                    title: 'Medição',
+                    sub: 'Controle de medições aprovadas, em validação e índices de glosa.',
+                    tabs: []
+                },
+                sms: {
+                    title: 'Inspeção & SMS',
+                    sub: 'Monitoramento de inspeções de campo e base, desvios e conformidade.',
+                    tabs: [
+                        { id: 'default', label: 'Consolidado' },
+                        { id: 'campo', label: 'Campo' },
+                        { id: 'base', label: 'Base' }
+                    ]
+                },
+                almoxarifado: {
+                    title: 'Almoxarifado EPI & EPC',
+                    sub: 'Controle de saída de materiais e níveis de estoque crítico.',
+                    tabs: [
+                        { id: 'default', label: 'Saída de Materiais' },
+                        { id: 'estoque', label: 'Controle de Estoque' }
+                    ]
+                },
+                estrutura: {
+                    title: 'Estrutura & Frota',
+                    sub: 'Quantidade de veículos na base, caminhões e distribuição por tipo.',
+                    tabs: []
+                }
+            };
+
+            /* ================= HELPERS ================= */
+            function cssVar(name) {
+                return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+            }
+
+            function fmtMoneyM(val) {
+                return 'R$ ' + val.toFixed(2).replace('.', ',') + 'M';
+            }
+
+            function sliceByFilter(arr) {
+                if (state.month === 'ALL') return { labels: MONTHS, values: arr };
+                const idx = parseInt(state.month, 10);
+                return { labels: [MONTHS[idx]], values: [arr[idx]] };
+            }
+
+            function statusChip(label, type) {
+                const map = { ok: 'delta-up', warn: 'delta-warn', down: 'delta-down' };
+                return `<span class="status-chip ${map[type] || 'delta-up'}">${label}</span>`;
+            }
+
+            /* ================= RENDERIZAÇÃO DE SUB-ABAS ================= */
+            function renderSubTabs() {
+                const wrap = document.getElementById('subTabs');
+                const meta = MODULE_META[state.module];
+                if (!meta.tabs || meta.tabs.length === 0) {
+                    wrap.style.display = 'none';
+                    return;
+                }
+                wrap.style.display = 'inline-flex';
+                wrap.innerHTML = `<div class="seg-indicator" id="segIndicator"></div>` +
+                    meta.tabs.map(t =>
+                        `<button type="button" class="seg-tab ${state.subTab === t.id ? 'active' : ''}" data-sub="${t.id}">${t.label}</button>`
+                    ).join('');
+
+                wrap.querySelectorAll('.seg-tab').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        state.subTab = btn.dataset.sub;
+                        wrap.querySelectorAll('.seg-tab').forEach(b => b.classList.toggle('active', b === btn));
+                        moveSegIndicator();
+                        renderDashboard(true);
+                    });
+                });
+                requestAnimationFrame(moveSegIndicator);
+            }
+
+            function moveSegIndicator() {
+                const wrap = document.getElementById('subTabs');
+                const indicator = document.getElementById('segIndicator');
+                const active = wrap.querySelector('.seg-tab.active');
+                if (!indicator || !active) return;
+                indicator.style.width = active.offsetWidth + 'px';
+                indicator.style.transform = `translateX(${active.offsetLeft - 4}px)`;
+            }
+
+            /* ================= RENDERIZAÇÃO PRINCIPAL ================= */
+            function renderDashboard(animate = true) {
+                const meta = MODULE_META[state.module];
+                document.getElementById('pageTitle').textContent = meta.title;
+                document.getElementById('pageSubtitle').textContent = meta.sub;
+                document.getElementById('filterVehicle').style.display =
+                    state.module === 'estrutura' ? 'inline-block' : 'none';
+
+                let kpis = [];
+                let mainCfg = {};
+                let sideCfg = {};
+                let tableCfg = {};
+
+                const yr = state.year;
+
+                if (state.module === 'overview') {
+                    const fat = sliceByFilter(DB.faturamento[yr]).values.reduce((a, b) => a + b, 0);
+                    const med = sliceByFilter(DB.medicao[yr]).values.reduce((a, b) => a + b, 0);
+                    const ins = sliceByFilter(DB.sms.campo).values.reduce((a, b) => a + b, 0) +
+                                sliceByFilter(DB.sms.base).values.reduce((a, b) => a + b, 0);
+                    const frota = DB.estrutura.length;
+
+                    kpis = [
+                        { label: 'Faturamento Acumulado', value: fmtMoneyM(fat), delta: '+11,4%', type: 'up', icon: 'fa-sack-dollar', note: `Base ${yr}` },
+                        { label: 'Medição Aprovada', value: fmtMoneyM(med), delta: '+9,2%', type: 'up', icon: 'fa-file-invoice-dollar', note: 'Índice 96,4%' },
+                        { label: 'Inspeções SMS', value: `${ins}`, delta: '+6,8%', type: 'up', icon: 'fa-shield-halved', note: 'Campo + Base' },
+                        { label: 'Estrutura / Frota Ativa', value: `${frota} veíc.`, delta: '90% disp.', type: 'up', icon: 'fa-truck-moving', note: '5 categorias' }
+                    ];
+
+                    mainCfg = {
+                        title: 'Faturamento vs. Medição',
+                        sub: `Curva executiva consolidada (${yr})`,
+                        badge: `R$ M • ${yr}`,
+                        type: 'line',
+                        labels: sliceByFilter(DB.faturamento[yr]).labels,
+                        datasets: [
+                            { label: 'Faturamento', data: sliceByFilter(DB.faturamento[yr]).values, color: cssVar('--chart-1'), fill: true },
+                            { label: 'Medição', data: sliceByFilter(DB.medicao[yr]).values, color: cssVar('--chart-2'), fill: false }
+                        ]
+                    };
+
+                    sideCfg = {
+                        title: 'Participação por Contrato',
+                        sub: 'Distribuição percentual do portfólio',
+                        badge: 'Mix %',
+                        type: 'doughnut',
+                        labels: DB.faturamento.mix.map(x => x.label),
+                        values: DB.faturamento.mix.map(x => x.value)
+                    };
+
+                    tableCfg = {
+                        title: 'Resumo dos Módulos',
+                        sub: 'Visão consolidada para a diretoria',
+                        headers: ['Módulo', 'Indicador Principal', 'Meta', 'Realizado', 'Status'],
+                        rows: [
+                            ['Faturamento', 'Receita Bruta', 'R$ 29,0M', 'R$ 29,3M', statusChip('No Alvo', 'ok')],
+                            ['Medição', 'OS Medida', 'R$ 28,2M', 'R$ 28,5M', statusChip('No Alvo', 'ok')],
+                            ['Inspeção & SMS', 'Checklist Campo/Base', '1.400', '1.482', statusChip('Acima', 'ok')],
+                            ['Almoxarifado', 'Saída EPI / EPC', '4.800 un', '5.710 un', statusChip('Atenção', 'warn')],
+                            ['Estrutura', 'Frota Operacional', '100%', '90%', statusChip('1 em Manut.', 'warn')]
+                        ]
+                    };
+                } else if (state.module === 'faturamento') {
+                    const fatS = sliceByFilter(DB.faturamento[yr]);
+                    const metaS = sliceByFilter(DB.faturamento.meta);
+                    const total = fatS.values.reduce((a, b) => a + b, 0);
+                    const totalMeta = metaS.values.reduce((a, b) => a + b, 0);
+                    const diff = (((total - totalMeta) / totalMeta) * 100).toFixed(1).replace('.', ',');
+
+                    kpis = [
+                        { label: 'Total Faturado', value: fmtMoneyM(total), delta: `${diff >= 0 ? '+' : ''}${diff}%`, type: total >= totalMeta ? 'up' : 'warn', icon: 'fa-sack-dollar', note: 'vs. Meta' },
+                        { label: 'Meta do Período', value: fmtMoneyM(totalMeta), delta: 'Planejado', type: 'up', icon: 'fa-bullseye', note: `Ano ${yr}` },
+                        { label: 'Ticket Médio / Mês', value: fmtMoneyM(total / fatS.values.length), delta: '+8,1%', type: 'up', icon: 'fa-chart-line', note: 'Média simples' },
+                        { label: 'Previsão Fechamento', value: fmtMoneyM(total * 1.04), delta: '+4,0%', type: 'up', icon: 'fa-arrow-trend-up', note: 'Projeção' }
+                    ];
+
+                    mainCfg = {
+                        title: 'Receita Faturada vs. Meta',
+                        sub: `Desempenho mensal em milhões (R$) — ${yr}`,
+                        badge: `R$ M • ${yr}`,
+                        type: 'bar',
+                        labels: fatS.labels,
+                        datasets: [
+                            { label: 'Faturado', data: fatS.values, color: cssVar('--chart-1') },
+                            { label: 'Meta', data: metaS.values, color: cssVar('--chart-2') }
+                        ]
+                    };
+                    sideCfg = {
+                        title: 'Composição do Faturamento',
+                        sub: 'Por frente operacional',
+                        badge: 'Mix %',
+                        type: 'doughnut',
+                        labels: DB.faturamento.mix.map(x => x.label),
+                        values: DB.faturamento.mix.map(x => x.value)
+                    };
+                    tableCfg = {
+                        title: 'Notas & Faturas Recentes',
+                        sub: 'Controle de faturamento por lote',
+                        headers: ['Referência', 'Frente', 'Região', 'Valor', 'Status'],
+                        rows: DB.faturamento.rows.map(r => [r[0], r[1], r[2], r[3], statusChip(r[4], r[5])])
+                    };
+                } else if (state.module === 'medicao') {
+                    const medS = sliceByFilter(DB.medicao[yr]);
+                    const metaS = sliceByFilter(DB.medicao.meta);
+                    const total = medS.values.reduce((a, b) => a + b, 0);
+
+                    kpis = [
+                        { label: 'Medição Total', value: fmtMoneyM(total), delta: '+9,6%', type: 'up', icon: 'fa-file-invoice-dollar', note: `Ano ${yr}` },
+                        { label: 'Taxa de Aprovação', value: '93,2%', delta: '+2,1%', type: 'up', icon: 'fa-circle-check', note: 'Sem glosa' },
+                        { label: 'Em Validação', value: 'R$ 0,34M', delta: '2 lotes', type: 'warn', icon: 'fa-hourglass-half', note: 'Aguardando' },
+                        { label: 'Índice de Glosa', value: '1,8%', delta: '-0,6%', type: 'up', icon: 'fa-scale-balanced', note: 'Meta < 2,5%' }
+                    ];
+
+                    mainCfg = {
+                        title: 'Evolução de Medições',
+                        sub: 'Valor medido vs. meta contratual',
+                        badge: `R$ M • ${yr}`,
+                        type: 'line',
+                        labels: medS.labels,
+                        datasets: [
+                            { label: 'Medição', data: medS.values, color: cssVar('--chart-1'), fill: true },
+                            { label: 'Meta', data: metaS.values, color: cssVar('--chart-3'), fill: false }
+                        ]
+                    };
+                    sideCfg = {
+                        title: 'Status das Medições',
+                        sub: 'Aprovadas vs. análise vs. ajuste',
+                        badge: 'Status %',
+                        type: 'doughnut',
+                        labels: DB.medicao.mix.map(x => x.label),
+                        values: DB.medicao.mix.map(x => x.value)
+                    };
+                    tableCfg = {
+                        title: 'Boletins de Medição',
+                        sub: 'Detalhamento por contrato e OS',
+                        headers: ['Boletim', 'Contrato', 'Volume', 'Valor', 'Status'],
+                        rows: DB.medicao.rows.map(r => [r[0], r[1], r[2], r[3], statusChip(r[4], r[5])])
+                    };
+                } else if (state.module === 'sms') {
+                    const cS = sliceByFilter(DB.sms.campo);
+                    const bS = sliceByFilter(DB.sms.base);
+                    const totC = cS.values.reduce((a, b) => a + b, 0);
+                    const totB = bS.values.reduce((a, b) => a + b, 0);
+
+                    kpis = [
+                        { label: 'Inspeções de Campo', value: `${totC}`, delta: '+7,4%', type: 'up', icon: 'fa-hard-hat', note: 'Equipes externas' },
+                        { label: 'Inspeções de Base', value: `${totB}`, delta: '+5,1%', type: 'up', icon: 'fa-building-shield', note: 'Pátio / Galpão' },
+                        { label: 'Conformidade Geral', value: '94,8%', delta: '+1,9%', type: 'up', icon: 'fa-shield-check', note: 'Meta 92%' },
+                        { label: 'Desvios Críticos', value: '3', delta: 'Em tratativa', type: 'warn', icon: 'fa-triangle-exclamation', note: 'Ação corretiva' }
+                    ];
+
+                    const ds = [];
+                    if (state.subTab === 'default' || state.subTab === 'campo') {
+                        ds.push({ label: 'Campo', data: cS.values, color: cssVar('--chart-1') });
+                    }
+                    if (state.subTab === 'default' || state.subTab === 'base') {
+                        ds.push({ label: 'Base', data: bS.values, color: cssVar('--chart-2') });
+                    }
+
+                    mainCfg = {
+                        title: 'Volume de Inspeções SMS',
+                        sub: 'Acompanhamento de campo e base por mês',
+                        badge: 'Qtd • SMS',
+                        type: 'bar',
+                        labels: cS.labels,
+                        datasets: ds
+                    };
+                    sideCfg = {
+                        title: 'Resultado das Inspeções',
+                        sub: 'Classificação de conformidade',
+                        badge: '%',
+                        type: 'doughnut',
+                        labels: DB.sms.mix.map(x => x.label),
+                        values: DB.sms.mix.map(x => x.value)
+                    };
+                    const filteredRows = state.subTab === 'default'
+                        ? DB.sms.rows
+                        : DB.sms.rows.filter(r => r[1].toLowerCase() === state.subTab);
+                    tableCfg = {
+                        title: 'Últimas Inspeções Registradas',
+                        sub: 'Checklists de segurança e meio ambiente',
+                        headers: ['Código', 'Local', 'Alvo', 'Nota', 'Status'],
+                        rows: filteredRows.map(r => [r[0], r[1], r[2], r[3], statusChip(r[4], r[5])])
+                    };
+                } else if (state.module === 'almoxarifado') {
+                    const epiS = sliceByFilter(DB.almoxarifado.epiSaida);
+                    const epcS = sliceByFilter(DB.almoxarifado.epcSaida);
+                    const totEpi = epiS.values.reduce((a, b) => a + b, 0);
+                    const totEpc = epcS.values.reduce((a, b) => a + b, 0);
+                    const isEstoque = state.subTab === 'estoque';
+
+                    kpis = isEstoque ? [
+                        { label: 'Itens em Estoque', value: '333', delta: 'Controlados', type: 'up', icon: 'fa-boxes-stacked', note: 'EPI + EPC' },
+                        { label: 'Estoque Adequado', value: '91%', delta: 'Saudável', type: 'up', icon: 'fa-circle-check', note: 'Acima do mínimo' },
+                        { label: 'Nível de Atenção', value: '12', delta: 'Repor breve', type: 'warn', icon: 'fa-bell', note: 'Próximo do mín.' },
+                        { label: 'Itens Críticos', value: '2', delta: 'Urgente', type: 'down', icon: 'fa-circle-exclamation', note: 'Abaixo do mín.' }
+                    ] : [
+                        { label: 'Saídas de EPI', value: `${totEpi} un`, delta: '+6,2%', type: 'up', icon: 'fa-vest', note: 'Período filtrado' },
+                        { label: 'Saídas de EPC', value: `${totEpc} un`, delta: '+4,5%', type: 'up', icon: 'fa-toolbox', note: 'Kits e equip.' },
+                        { label: 'Giro de Estoque', value: '3,4x', delta: '+0,3x', type: 'up', icon: 'fa-arrows-rotate', note: 'Últimos 12m' },
+                        { label: 'Alertas Críticos', value: '2 itens', delta: 'Reposição', type: 'down', icon: 'fa-triangle-exclamation', note: 'Ver aba Estoque' }
+                    ];
+
+                    mainCfg = {
+                        title: isEstoque ? 'Consumo Médio vs. Demanda' : 'Saída Mensal: EPI vs. EPC',
+                        sub: 'Movimentação de materiais no almoxarifado',
+                        badge: 'Unidades',
+                        type: 'bar',
+                        labels: epiS.labels,
+                        datasets: [
+                            { label: 'EPI', data: epiS.values, color: cssVar('--chart-1') },
+                            { label: 'EPC', data: epcS.values, color: cssVar('--chart-2') }
+                        ]
+                    };
+                    sideCfg = {
+                        title: 'Mix de Materiais',
+                        sub: 'Distribuição por família de item',
+                        badge: '%',
+                        type: 'doughnut',
+                        labels: DB.almoxarifado.mix.map(x => x.label),
+                        values: DB.almoxarifado.mix.map(x => x.value)
+                    };
+                    tableCfg = isEstoque ? {
+                        title: 'Posição de Estoque',
+                        sub: 'Saldo atual vs. estoque mínimo',
+                        headers: ['Código', 'Tipo', 'Item', 'Saldo', 'Parâmetro', 'Status'],
+                        rows: DB.almoxarifado.rowsEstoque.map(r => [r[0], r[1], r[2], r[3], r[4], statusChip(r[5] === 'ok' ? 'Normal' : r[5] === 'warn' ? 'Atenção' : 'Crítico', r[5])])
+                    } : {
+                        title: 'Saídas Recentes de Materiais',
+                        sub: 'Entregas vinculadas às equipes de campo',
+                        headers: ['Requisição', 'Tipo', 'Material', 'Qtd', 'Destino', 'Status'],
+                        rows: DB.almoxarifado.rowsSaida.map(r => [r[0], r[1], r[2], r[3], r[4], statusChip('Entregue', r[5])])
+                    };
+                } else if (state.module === 'estrutura') {
+                    const filtered = state.vehicle === 'ALL'
+                        ? DB.estrutura
+                        : DB.estrutura.filter(v => v.tipo === state.vehicle);
+                    const ativos = filtered.filter(v => v.status === 'Ativo').length;
+                    const manut = filtered.filter(v => v.status === 'Manutenção').length;
+
+                    const counts = {};
+                    DB.estrutura.forEach(v => { counts[v.tipo] = (counts[v.tipo] || 0) + 1; });
+
+                    kpis = [
+                        { label: 'Total na Base', value: `${filtered.length}`, delta: state.vehicle === 'ALL' ? 'Frota toda' : state.vehicle, type: 'up', icon: 'fa-truck', note: 'Filtrado' },
+                        { label: 'Veículos Ativos', value: `${ativos}`, delta: `${Math.round((ativos / Math.max(filtered.length, 1)) * 100)}%`, type: 'up', icon: 'fa-circle-check', note: 'Em operação' },
+                        { label: 'Em Manutenção', value: `${manut}`, delta: manut > 0 ? 'Oficina' : 'Zero', type: manut > 0 ? 'warn' : 'up', icon: 'fa-wrench', note: 'Corretiva/Prev.' },
+                        { label: 'Categorias', value: `${Object.keys(counts).length}`, delta: 'Tipos', type: 'up', icon: 'fa-layer-group', note: 'Guindauto, Cesto...' }
+                    ];
+
+                    mainCfg = {
+                        title: 'Quantidade por Tipo de Veículo',
+                        sub: 'Estrutura atual alocada nas bases',
+                        badge: 'Frota',
+                        type: 'bar',
+                        labels: Object.keys(counts),
+                        datasets: [{ label: 'Veículos', data: Object.values(counts), color: cssVar('--chart-1') }]
+                    };
+                    sideCfg = {
+                        title: 'Proporção da Frota',
+                        sub: 'Mix por categoria operacional',
+                        badge: '%',
+                        type: 'doughnut',
+                        labels: Object.keys(counts),
+                        values: Object.values(counts)
+                    };
+                    tableCfg = {
+                        title: 'Inventário de Veículos da Base',
+                        sub: 'Filtrável pelo tipo de veículo no topo',
+                        headers: ['Placa', 'Tipo', 'Base', 'Hodômetro', 'Status'],
+                        rows: filtered.map(v => [v.placa, v.tipo, v.base, v.km, statusChip(v.status, v.badge)])
+                    };
+                }
+
+                renderKPIs(kpis);
+                renderCharts(mainCfg, sideCfg);
+                renderTable(tableCfg);
+
+                if (animate && typeof gsap !== 'undefined') {
+                    gsap.fromTo('.kpi-card',
+                        { y: 12, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.42, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' }
+                    );
+                    gsap.fromTo('.anim-block',
+                        { y: 14, opacity: 0 },
+                        { y: 0, opacity: 1, duration: 0.48, stagger: 0.07, ease: 'power3.out', clearProps: 'transform' }
+                    );
+                }
+            }
+
+            function renderKPIs(kpis) {
+                const grid = document.getElementById('kpiGrid');
+                grid.innerHTML = kpis.map(k => `
+                    <article class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">${k.label}</span>
+                            <div class="kpi-icon"><i class="fa-solid ${k.icon}"></i></div>
+                        </div>
+                        <div class="kpi-value">${k.value}</div>
+                        <div class="kpi-bottom">
+                            <span class="delta-pill delta-${k.type}">${k.delta}</span>
+                            <span>${k.note}</span>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            function renderCharts(mainCfg, sideCfg) {
+                document.getElementById('chartMainTitle').textContent = mainCfg.title;
+                document.getElementById('chartMainSub').textContent = mainCfg.sub;
+                document.getElementById('chartMainBadge').textContent = mainCfg.badge;
+
+                document.getElementById('chartSideTitle').textContent = sideCfg.title;
+                document.getElementById('chartSideSub').textContent = sideCfg.sub;
+                document.getElementById('chartSideBadge').textContent = sideCfg.badge;
+
+                const txtColor = cssVar('--text-soft');
+                const gridColor = cssVar('--chart-grid');
+                const tooltipBg = cssVar('--tooltip-bg');
+                const tooltipFg = cssVar('--tooltip-fg');
+
+                if (mainChart) mainChart.destroy();
+                if (sideChart) sideChart.destroy();
+
+                const ctxMain = document.getElementById('mainChart').getContext('2d');
+                mainChart = new Chart(ctxMain, {
+                    type: mainCfg.type,
+                    data: {
+                        labels: mainCfg.labels,
+                        datasets: mainCfg.datasets.map(ds => ({
+                            label: ds.label,
+                            data: ds.data,
+                            borderColor: ds.color,
+                            backgroundColor: mainCfg.type === 'bar'
+                                ? ds.color
+                                : (ds.fill ? ds.color + '26' : 'transparent'),
+                            borderWidth: mainCfg.type === 'line' ? 2.6 : 0,
+                            borderRadius: mainCfg.type === 'bar' ? 8 : 0,
+                            tension: 0.38,
+                            fill: !!ds.fill,
+                            pointRadius: 3.5,
+                            pointHoverRadius: 6,
+                            pointBackgroundColor: ds.color
+                        }))
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: { mode: 'index', intersect: false },
+                        animation: { duration: 520, easing: 'easeOutQuart' },
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                align: 'end',
+                                labels: { color: txtColor, usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 11, weight: '600' } }
+                            },
+                            tooltip: {
+                                backgroundColor: tooltipBg,
+                                titleColor: tooltipFg,
+                                bodyColor: tooltipFg,
+                                padding: 12,
+                                cornerRadius: 12,
+                                displayColors: true
+                            }
+                        },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: txtColor, font: { family: 'Inter', size: 11 } } },
+                            y: { grid: { color: gridColor }, ticks: { color: txtColor, font: { family: 'Inter', size: 11 } }, border: { display: false } }
+                        }
+                    }
+                });
+
+                const ctxSide = document.getElementById('sideChart').getContext('2d');
+                const palette = [cssVar('--chart-1'), cssVar('--chart-2'), cssVar('--chart-3'), cssVar('--chart-4'), '#8b5cf6'];
+                sideChart = new Chart(ctxSide, {
+                    type: 'doughnut',
+                    data: {
+                        labels: sideCfg.labels,
+                        datasets: [{
+                            data: sideCfg.values,
+                            backgroundColor: palette.slice(0, sideCfg.labels.length),
+                            borderWidth: 0,
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '66%',
+                        animation: { duration: 520 },
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: txtColor, usePointStyle: true, boxWidth: 8, padding: 12, font: { family: 'Inter', size: 11, weight: '600' } }
+                            },
+                            tooltip: {
+                                backgroundColor: tooltipBg,
+                                titleColor: tooltipFg,
+                                bodyColor: tooltipFg,
+                                padding: 10,
+                                cornerRadius: 10
+                            }
+                        }
+                    }
+                });
+            }
+
+            function renderTable(cfg) {
+                document.getElementById('tableTitle').textContent = cfg.title;
+                document.getElementById('tableSub').textContent = cfg.sub;
+                document.getElementById('tableCountBadge').textContent = `${cfg.rows.length} registros`;
+                document.getElementById('tableHead').innerHTML = `<tr>${cfg.headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+                document.getElementById('tableBody').innerHTML = cfg.rows.map(r =>
+                    `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`
+                ).join('');
+            }
+
+            /* ================= EVENTOS ================= */
+            document.querySelectorAll('#navItems .nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('#navItems .nav-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.module = btn.dataset.module;
+                    state.subTab = 'default';
+                    renderSubTabs();
+                    renderDashboard(true);
+                });
+            });
+
+            function toggleTheme() {
+                state.theme = state.theme === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', state.theme);
+                const isDark = state.theme === 'dark';
+                document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                document.getElementById('themeLabel').textContent = isDark ? 'Tema Light' : 'Tema Black';
+                document.getElementById('quickThemeText').textContent = isDark ? 'Black' : 'Light';
+                renderDashboard(false);
+            }
+
+            function cycleNavMode() {
+                state.navModeIdx = (state.navModeIdx + 1) % NAV_MODES.length;
+                const mode = NAV_MODES[state.navModeIdx];
+                document.documentElement.setAttribute('data-nav', mode.id);
+                document.getElementById('layoutModeText').textContent = mode.label;
+                setTimeout(() => { if (mainChart) mainChart.resize(); if (sideChart) sideChart.resize(); moveSegIndicator(); }, 320);
+            }
+
+            document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+            document.getElementById('quickThemeBtn').addEventListener('click', toggleTheme);
+            document.getElementById('layoutToggleBtn').addEventListener('click', cycleNavMode);
+            document.getElementById('quickLayoutBtn').addEventListener('click', cycleNavMode);
+            document.getElementById('restoreNavBtn').addEventListener('click', () => {
+                state.navModeIdx = 0;
+                document.documentElement.setAttribute('data-nav', 'rail');
+                document.getElementById('layoutModeText').textContent = 'Pílula Fina';
+                setTimeout(() => { if (mainChart) mainChart.resize(); if (sideChart) sideChart.resize(); }, 320);
+            });
+
+            document.getElementById('filterYear').addEventListener('change', (e) => { state.year = e.target.value; renderDashboard(true); });
+            document.getElementById('filterMonth').addEventListener('change', (e) => { state.month = e.target.value; renderDashboard(true); });
+            document.getElementById('filterDate').addEventListener('change', (e) => {
+                state.date = e.target.value;
+                if (state.date) {
+                    const m = new Date(state.date + 'T00:00:00').getMonth();
+                    state.month = String(m);
+                    document.getElementById('filterMonth').value = state.month;
+                }
+                renderDashboard(true);
+            });
+            document.getElementById('filterVehicle').addEventListener('change', (e) => { state.vehicle = e.target.value; renderDashboard(true); });
+            document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+                state.year = '2026';
+                state.month = 'ALL';
+                state.date = '';
+                state.vehicle = 'ALL';
+                document.getElementById('filterYear').value = '2026';
+                document.getElementById('filterMonth').value = 'ALL';
+                document.getElementById('filterDate').value = '';
+                document.getElementById('filterVehicle').value = 'ALL';
+                renderDashboard(true);
+            });
+
+            window.addEventListener('resize', moveSegIndicator);
+
+            /* ================= PARTÍCULAS LEVES EM CANVAS ================= */
+            const canvas = document.getElementById('ambientCanvas');
+            if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const ctx = canvas.getContext('2d');
+                let w = 0, h = 0;
+                const pts = [];
+                const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+                resize();
+                window.addEventListener('resize', resize, { passive: true });
+                for (let i = 0; i < 30; i++) {
+                    pts.push({
+                        x: Math.random() * w, y: Math.random() * h,
+                        r: Math.random() * 1.6 + 0.6,
+                        vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25
+                    });
+                }
+                function loop() {
+                    ctx.clearRect(0, 0, w, h);
+                    ctx.fillStyle = cssVar('--canvas-dot');
+                    for (const p of pts) {
+                        p.x += p.vx; p.y += p.vy;
+                        if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+                        if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+                        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+                    }
+                    requestAnimationFrame(loop);
+                }
+                requestAnimationFrame(loop);
+            }
+
+            /* Inicializa */
+            renderSubTabs();
+            renderDashboard(true);
+        });
+    </script>
+</body>
+
+</html>
