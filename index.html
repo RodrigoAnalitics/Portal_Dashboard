@@ -1120,6 +1120,27 @@
     }
     .gap-ok { background: var(--ok-bg); color: var(--ok); }
     .gap-bad { background: var(--bad-bg); color: var(--bad); }
+
+    /* ===== CORREÇÕES PONTUAIS SOLICITADAS ===== */
+    /* 1. Botão "Copiar resumo" legível no tema dark */
+    [data-theme="dark"] .btn-white {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+
+    /* 2. Legendas da coluna Status no Ranking legíveis no tema claro */
+    body:not([data-theme="dark"]) .ranking-table .chip-ok {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+    }
+    body:not([data-theme="dark"]) .ranking-table .chip-warn {
+      background: #fef3c7 !important;
+      color: #b45309 !important;
+    }
+    body:not([data-theme="dark"]) .ranking-table .chip-bad {
+      background: #ffe4e6 !important;
+      color: #be123c !important;
+    }
   </style>
 </head>
 <body>
