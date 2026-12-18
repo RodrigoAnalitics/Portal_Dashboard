@@ -1905,6 +1905,227 @@
       color: #151427;
       box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
     }
+
+    /* ===== AZUL ESCURO PREMIUM NOS DOIS TEMAS (LIGHT & DARK) ===== */
+    :root {
+      --violet: #0f3d7a;
+      --violet-soft: #1e5cb3;
+      --violet-pale: #e8f0fe;
+      --violet-grad: linear-gradient(145deg, #0b2b59 0%, #13448a 52%, #1d5cb8 100%);
+    }
+
+    body:not([data-theme="dark"]) .brand-mark,
+    body:not([data-theme="dark"]) .btn-primary,
+    body:not([data-theme="dark"]) .nav-pill button.active,
+    body:not([data-theme="dark"]) .board-tab.active,
+    body:not([data-theme="dark"]) .mini-tile.active-tile,
+    body:not([data-theme="dark"]) .sup-row.active,
+    body:not([data-theme="dark"]) .detail-panel {
+      background: linear-gradient(145deg, #0a254d 0%, #123e7c 52%, #1c58ad 100%) !important;
+      color: #ffffff !important;
+    }
+    body:not([data-theme="dark"]) .bar-fill {
+      background: linear-gradient(180deg, #2b72d6 0%, #123e7c 60%, #092247 100%) !important;
+      box-shadow: 0 6px 14px rgba(15, 61, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    }
+    body:not([data-theme="dark"]) .bar-fill.muted-bar {
+      background: linear-gradient(180deg, #9dbbe8 0%, #6d95cf 100%) !important;
+    }
+    body:not([data-theme="dark"]) .kpi-card:hover {
+      border-color: rgba(30, 92, 179, 0.45) !important;
+      box-shadow: 0 24px 46px rgba(11, 43, 89, 0.16), 0 10px 20px rgba(11, 43, 89, 0.08), inset 0 2px 1px rgba(255, 255, 255, 1) !important;
+    }
+
+    [data-theme="dark"] {
+      --violet: #1652a3;
+      --violet-soft: #3b82f6;
+      --violet-pale: rgba(22, 82, 163, 0.22);
+      --violet-grad: linear-gradient(145deg, #081e3f 0%, #0f3a75 52%, #1a56ab 100%);
+      --border: rgba(59, 130, 246, 0.24);
+    }
+    [data-theme="dark"] .btn-primary,
+    [data-theme="dark"] .nav-pill button.active,
+    [data-theme="dark"] .board-tab.active,
+    [data-theme="dark"] .mini-tile.active-tile,
+    [data-theme="dark"] .sup-row.active,
+    [data-theme="dark"] .detail-panel {
+      background: linear-gradient(145deg, #081e3f 0%, #103b78 52%, #1b59b0 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(96, 165, 250, 0.42) !important;
+    }
+    [data-theme="dark"] .sup-avatar {
+      background: linear-gradient(145deg, #e8f0fe 0%, #d2e3fc 100%) !important;
+      color: #0f3d7a !important;
+      border-color: rgba(15, 61, 122, 0.3) !important;
+    }
+    [data-theme="dark"] .sup-row.active .status-chip {
+      background: #ffffff !important;
+      color: #0f3d7a !important;
+    }
+    [data-theme="dark"] .bar-fill {
+      background: linear-gradient(180deg, #4b8fe8 0%, #1652a3 58%, #09244d 100%) !important;
+      box-shadow: 0 6px 18px rgba(22, 82, 163, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+    }
+    [data-theme="dark"] .bar-fill.muted-bar {
+      background: linear-gradient(180deg, #2b4c7a 0%, #142a4a 100%) !important;
+    }
+    [data-theme="dark"] .kpi-card:hover {
+      border-color: rgba(96, 165, 250, 0.55) !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.88), 0 8px 28px rgba(22, 82, 163, 0.32), inset 0 1px 1px rgba(147, 197, 253, 0.35) !important;
+    }
+    [data-theme="dark"] .data-labels-toggle.active {
+      background: rgba(22, 82, 163, 0.25);
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+
+    /* ===== RANKING DE SUPERVISORES ===== */
+    .ranking-card {
+      margin-top: 20px;
+      background: linear-gradient(155deg, #ffffff 0%, #f5f7fc 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow:
+        0 18px 36px rgba(11, 43, 89, 0.09),
+        0 6px 14px rgba(21, 20, 39, 0.04),
+        inset 0 2px 1px rgba(255, 255, 255, 1);
+    }
+    [data-theme="dark"] .ranking-card {
+      background: linear-gradient(155deg, #0d1626 0%, #080f1c 100%);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+      box-shadow:
+        0 22px 48px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(96, 165, 250, 0.2);
+    }
+    .ranking-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .ranking-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+    .ranking-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .ranking-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ranking-pill {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+    .ranking-pill.active {
+      background: linear-gradient(145deg, #0b2b59 0%, #1652a3 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(11, 43, 89, 0.28);
+    }
+    .ranking-table-wrap {
+      overflow-x: auto;
+    }
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 680px;
+    }
+    .ranking-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .ranking-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+    .ranking-table tr:last-child td {
+      border-bottom: none;
+    }
+    .rank-pos {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 12px;
+      background: rgba(15, 61, 122, 0.10);
+      color: #0f3d7a;
+    }
+    [data-theme="dark"] .rank-pos {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+    }
+    .rank-pos.top1 {
+      background: linear-gradient(145deg, #0b2b59 0%, #1d5cb8 100%);
+      color: #ffffff;
+    }
+    .rank-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .rank-bar {
+      width: 64px;
+      height: 6px;
+      background: rgba(15, 61, 122, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    [data-theme="dark"] .rank-bar {
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .rank-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f3d7a 0%, #2b72d6 100%);
+    }
+    .rank-data-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 34px;
+    }
+    body.hide-data-labels .rank-data-lbl {
+      opacity: 0;
+    }
+    .gap-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .gap-ok { background: var(--ok-bg); color: var(--ok); }
+    .gap-bad { background: var(--bad-bg); color: var(--bad); }
   </style>
 </head>
 <body>
@@ -2153,12 +2374,44 @@
         </div>
       </div>
     </section>
+
+    <!-- RANKING DE SUPERVISORES (BASE, CAMPO & GAP) -->
+    <section class="ranking-card" id="rankingSection">
+      <div class="ranking-head">
+        <div>
+          <h2 class="ranking-title">Ranking de Supervisores • Base, Campo & Gap</h2>
+          <p class="ranking-sub">Classificação por atingimento geral (Base + Campo) com visão de gap restante ou excedente.</p>
+        </div>
+        <div class="ranking-controls">
+          <button class="ranking-pill active" data-rank-sort="geral">Geral %</button>
+          <button class="ranking-pill" data-rank-sort="base">Base %</button>
+          <button class="ranking-pill" data-rank-sort="campo">Campo %</button>
+          <button class="ranking-pill" data-rank-sort="gap">Maior Gap</button>
+        </div>
+      </div>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Supervisor</th>
+              <th>Base (Real / Meta)</th>
+              <th>Campo (Real / Meta)</th>
+              <th>Total</th>
+              <th>Gap</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rankingBody"></tbody>
+        </table>
+      </div>
+    </section>
   </div>
 
   <script>
     // Dados reais extraídos da aba INSPECOES da planilha:
     // https://docs.google.com/spreadsheets/d/1vsnDtGcfutoT_UJB0YLcj6FbF5snPhak2i3Qfjed9V8/edit
-    const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwc_8bI-Fnc289wAEQO5Tjw7OYRDSP7On8c8c3IgiAMWfLqeXbnwcN5Qp9R8sAEvDLuhg/exec"; // Cole aqui a URL do Google Apps Script implantado
+    const SHEET_API_URL = ""; // Cole aqui a URL do Google Apps Script implantado
 
     let rawRecords = [
       // NOVEMBRO 2026
@@ -2277,7 +2530,7 @@
         const muted = st.pct < 80 ? "muted-bar" : "";
         const totalS = s.baseFeitas + s.campoFeitas;
         const metaS = s.baseMeta + s.campoMeta;
-        return `<div class="bar-col" data-tip="${s.nome} (${s.base})<br><b>${Math.round(st.pct)}%</b> • ${totalS}/${metaS} caminhões">
+        return `<div class="bar-col" data-tip="${s.nome}<br><b>${Math.round(st.pct)}%</b> • ${totalS}/${metaS} caminhões">
           <span class="bar-data-lbl">${Math.round(st.pct)}%</span>
           <div class="bar-fill ${muted}" style="height:${h}%"></div>
           <span class="bar-lbl">${s.nome.split(" ")[0].slice(0, 3)}</span>
@@ -2291,9 +2544,9 @@
       const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
       const areaD = `${d} L${coords[coords.length - 1][0].toFixed(1)},66 L${coords[0][0].toFixed(1)},66 Z`;
       const isDark = document.body.getAttribute("data-theme") === "dark";
-      const sparkColor = isDark ? "#7f6eff" : "#5e4df5";
-      const gradTop = isDark ? "rgba(91,70,255,0.45)" : "rgba(94,77,245,0.28)";
-      const gradBot = isDark ? "rgba(91,70,255,0.0)" : "rgba(94,77,245,0.0)";
+      const sparkColor = isDark ? "#3b82f6" : "#0f3d7a";
+      const gradTop = isDark ? "rgba(59,130,246,0.40)" : "rgba(15,61,122,0.26)";
+      const gradBot = isDark ? "rgba(59,130,246,0.0)" : "rgba(15,61,122,0.0)";
 
       const dots = coords.map((c, i) =>
         `<circle class="spark-dot-hit" cx="${c[0]}" cy="${c[1]}" r="3.4" fill="#fff" stroke="${sparkColor}" stroke-width="2" data-tip="${ptLabels[i]}<br><b>${pts[i]}</b> inspeções acumuladas" />`
@@ -2362,7 +2615,7 @@
           <div class="sup-avatar">${initials(s.nome)}</div>
           <div>
             <div class="sup-name">#${s.id} • ${s.nome}</div>
-            <div class="sup-sub">${s.base} • ${total}/${meta} caminhões</div>
+            <div class="sup-sub">${total}/${meta} caminhões</div>
           </div>
           <span class="status-chip ${st.chip}">${st.label}</span>
           <div class="sup-pct">${Math.round(st.pct)}%</div>
@@ -2423,12 +2676,77 @@
       document.getElementById("activeFilterCount").textContent = c;
     }
 
+
+    let rankSort = "geral";
+    function renderRanking(list) {
+      const tbody = document.getElementById("rankingBody");
+      if (!tbody) return;
+      const rows = list.map((s) => {
+        const bPct = s.baseMeta ? (s.baseFeitas / s.baseMeta) * 100 : 0;
+        const cPct = s.campoMeta ? (s.campoFeitas / s.campoMeta) * 100 : 0;
+        const total = s.baseFeitas + s.campoFeitas;
+        const meta = s.baseMeta + s.campoMeta;
+        const gPct = meta ? (total / meta) * 100 : 0;
+        const gap = total - meta; // negative = faltam, positive = excedente
+        const st = getStatus(s);
+        return { ...s, bPct, cPct, total, meta, gPct, gap, st };
+      });
+
+      rows.sort((a, b) => {
+        if (rankSort === "base") return b.bPct - a.bPct;
+        if (rankSort === "campo") return b.cPct - a.cPct;
+        if (rankSort === "gap") return a.gap - b.gap; // most negative (biggest gap) first
+        return b.gPct - a.gPct;
+      });
+
+      tbody.innerHTML = rows.map((r, i) => {
+        const gapText = r.gap < 0 ? `${r.gap} (faltam)` : (r.gap > 0 ? `+${r.gap} (exced.)` : `0 (em dia)`);
+        const gapCls = r.gap < 0 ? "gap-bad" : "gap-ok";
+        return `<tr>
+          <td><span class="rank-pos ${i === 0 ? "top1" : ""}">${i + 1}º</span></td>
+          <td><strong>${r.nome}</strong></td>
+          <td>
+            <div class="rank-bar-wrap">
+              <span>${r.baseFeitas}/${r.baseMeta}</span>
+              <div class="rank-bar"><span style="width:${Math.min(100, Math.round(r.bPct))}%"></span></div>
+              <span class="rank-data-lbl">${Math.round(r.bPct)}%</span>
+            </div>
+          </td>
+          <td>
+            <div class="rank-bar-wrap">
+              <span>${r.campoFeitas}/${r.campoMeta}</span>
+              <div class="rank-bar"><span style="width:${Math.min(100, Math.round(r.cPct))}%"></span></div>
+              <span class="rank-data-lbl">${Math.round(r.cPct)}%</span>
+            </div>
+          </td>
+          <td>
+            <div class="rank-bar-wrap">
+              <strong>${r.total}/${r.meta}</strong>
+              <span class="rank-data-lbl">${Math.round(r.gPct)}%</span>
+            </div>
+          </td>
+          <td><span class="gap-pill ${gapCls}">${gapText}</span></td>
+          <td><span class="status-chip ${r.st.chip}">${r.st.label}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".ranking-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".ranking-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        rankSort = btn.dataset.rankSort;
+        renderRanking(getFiltered());
+      });
+    });
+
     function render() {
       const filtered = getFiltered();
       updateFilterCount();
       renderKPIs(filtered);
       renderBoard(filtered);
       renderDetail();
+      renderRanking(filtered);
     }
 
     async function syncFromSheet() {
@@ -2457,7 +2775,7 @@
     function populateSupervisorSelect() {
       supSel.innerHTML = `<option value="ALL">Todos os supervisores</option>`;
       supervisors.forEach((s) => {
-        supSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome} (${s.base})</option>`);
+        supSel.insertAdjacentHTML("beforeend", `<option value="${s.id}">${s.nome}</option>`);
       });
     }
     populateSupervisorSelect();
